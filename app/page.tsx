@@ -13,8 +13,7 @@ export default function Home() {
     <main className={`contrast-page ${styles.page}`}>
       <StructuredData data={homeSchema()} />
       <section className={styles.hero} aria-labelledby="nap-title">
-        <h1 id="nap-title">Your coding agents, all&nbsp;together.</h1>
-        <p>Nap brings Claude Code, Codex, and Cursor into one native Mac app.</p>
+        <h1 id="nap-title"><strong>Your coding agents, all together.</strong> Nap brings Claude Code, Codex, and Cursor into one native Mac app.</h1>
         <div className={styles.cta}>
           <NapDownloadCta location="hero" />
         </div>
