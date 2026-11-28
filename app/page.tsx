@@ -1,4 +1,5 @@
 import type { Viewport } from "next";
+import { Geist_Mono } from "next/font/google";
 import StructuredData from "./components/structured-data";
 import AsciiClouds from "./components/ascii-clouds";
 import NapDownloadCta from "./components/nap-download-cta";
@@ -6,12 +7,14 @@ import { pages, pageMetadata, homeSchema } from "./lib/seo";
 import "./contrast.css";
 import styles from "./home-white.module.css";
 
+const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
+
 export const metadata = pageMetadata(pages.home);
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Home() {
   return (
-    <main className={`contrast-page ${styles.page}`}>
+    <main className={`contrast-page ${styles.page} ${mono.variable}`}>
       <StructuredData data={homeSchema()} />
       <AsciiClouds className={styles.clouds} />
       <section className={styles.hero} aria-labelledby="nap-title">

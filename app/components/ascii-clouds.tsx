@@ -2,17 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
-// Dense → sparse. Clouds are drawn from this ramp in black on white.
-const RAMP = " .,:;-=+*x#%@";
-// Light, airy glyphs the cursor scatters through the clouds.
-const SPARKS = "·.:+*'`°";
-const CELL_W = 9;
-const CELL_H = 15;
-const TRAIL_LIFE = 900; // ms
-const CURSOR_RADIUS = 90; // px
+// Sparse → dense. Most of a cloud lives in the light half of this ramp.
+const RAMP = " .:-=+*#%@";
+const FONT_SIZE = 10;
+const LINE = 12;
+const CURSOR_RADIUS = 110;
+const MAX_OFFSET = 22;
 
-// Small seeded value noise, enough for soft drifting clouds.
-function makeNoise(seed = 7) {
+type Puff = { x: number; y: number; r: number };
+type Cloud = { x: number; y: number; s: number; speed: number; puffs: Puff[] };
+
+function makeNoise(seed: number) {
   const perm = new Uint8Array(512);
   const p = Array.from({ length: 256 }, (_, i) => i);
   let s = seed;
@@ -23,18 +23,26 @@ function makeNoise(seed = 7) {
   }
   for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
   const fade = (t: number) => t * t * (3 - 2 * t);
-  const hash = (x: number, y: number, z: number) => perm[(perm[(perm[x & 255] + y) & 255] + z) & 255] / 255;
+  const h = (x: number, y: number, z: number) => perm[(perm[(perm[x & 255] + y) & 255] + z) & 255] / 255;
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
   return (x: number, y: number, z: number) => {
     const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-    const xf = fade(x - xi), yf = fade(y - yi), zf = fade(z - zi);
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-    const c = (dx: number, dy: number, dz: number) => hash(xi + dx, yi + dy, zi + dz);
+    const u = fade(x - xi), v = fade(y - yi), w = fade(z - zi);
     return lerp(
-      lerp(lerp(c(0, 0, 0), c(1, 0, 0), xf), lerp(c(0, 1, 0), c(1, 1, 0), xf), yf),
-      lerp(lerp(c(0, 0, 1), c(1, 0, 1), xf), lerp(c(0, 1, 1), c(1, 1, 1), xf), yf),
-      zf,
+      lerp(lerp(h(xi, yi, zi), h(xi + 1, yi, zi), u), lerp(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), u), v),
+      lerp(lerp(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), lerp(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v),
+      w,
     );
   };
+}
+
+// A cumulus: a dome of puffs, biggest in the middle, sitting on a flat base.
+function cumulus(rand: () => number, n: number): Puff[] {
+  return Array.from({ length: n }, (_, i) => {
+    const u = n === 1 ? 0 : i / (n - 1) - 0.5;
+    const r = (0.3 + rand() * 0.3) * (1 - Math.abs(u) * 0.9);
+    return { x: u * 1.35 + (rand() - 0.5) * 0.14, y: -r * (0.45 + rand() * 0.6), r };
+  });
 }
 
 export default function AsciiClouds({ className }: { className?: string }) {
@@ -47,35 +55,31 @@ export default function AsciiClouds({ className }: { className?: string }) {
     if (!ctx) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const noise = makeNoise();
-    const trail: { x: number; y: number; t: number }[] = [];
-    let cols = 0, rows = 0, width = 0, height = 0;
+    const noise = makeNoise(29);
+    let seed = 17;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+    // Positions are fractions of the viewport; s scales with the viewport.
+    const clouds: Cloud[] = [
+      { x: 0.15, y: 0.3, s: 0.2, speed: 5, puffs: cumulus(rand, 7) },
+      { x: 0.8, y: 0.26, s: 0.23, speed: 4, puffs: cumulus(rand, 8) },
+      { x: 0.47, y: 0.12, s: 0.09, speed: 6.5, puffs: cumulus(rand, 5) },
+      { x: 0.93, y: 0.64, s: 0.11, speed: 5.5, puffs: cumulus(rand, 5) },
+      { x: 0.05, y: 0.7, s: 0.085, speed: 6, puffs: cumulus(rand, 4) },
+    ];
+    // The cloud bank along the bottom edge, made of overlapping round tops.
+    const bank: Puff[] = Array.from({ length: 16 }, (_, i) => ({
+      x: i / 16 + (rand() - 0.5) * 0.03,
+      y: 0,
+      r: 0.1 + rand() * 0.11,
+    }));
+
+    let width = 0, height = 0, cols = 0, rows = 0, cellW = 7.5;
+    let ox = new Float32Array(0), oy = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
+    let energy = 0;
+    const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, active: 0 };
     let raf = 0, last = 0, running = true;
     const start = performance.now();
-
-    // Cumulus clouds: each is a cluster of round puffs on a flat base.
-    let seed = 11;
-    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const layout: [number, number, number][] = [
-      // [x fraction, base y fraction, size]
-      [0.08, 0.2, 1.1], [0.62, 0.14, 1.35], [0.38, 0.3, 0.7], [0.9, 0.4, 0.9],
-      [0.02, 0.58, 0.85], [0.24, 0.9, 1.4], [0.7, 0.86, 1.2], [0.5, 0.66, 0.6],
-    ];
-    const clouds = layout.map(([fx, fy, size]) => {
-      const n = 6 + Math.floor(rand() * 4);
-      const puffs = Array.from({ length: n }, (_, i) => {
-        const u = i / (n - 1) - 0.5; // -0.5..0.5 along the base
-        const r = (0.42 + rand() * 0.24) * (1 - Math.abs(u) * 1.0);
-        return { ox: u * 1.25 + (rand() - 0.5) * 0.14, oy: -r * (0.6 + rand() * 0.5), r };
-      });
-      return { fx, fy, size, puffs, speed: 4 + rand() * 6 };
-    });
-
-    const fbm = (x: number, y: number, z: number) => {
-      let v = 0, amp = 0.55, f = 1;
-      for (let o = 0; o < 4; o++) { v += amp * noise(x * f, y * f, z * f); f *= 2.03; amp *= 0.5; }
-      return v;
-    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -84,132 +88,157 @@ export default function AsciiClouds({ className }: { className?: string }) {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = `500 ${CELL_H - 3}px ui-monospace, "SF Mono", Menlo, monospace`;
-      ctx.textBaseline = "top";
-      cols = Math.ceil(width / CELL_W) + 1;
-      rows = Math.ceil(height / CELL_H) + 1;
+      ctx.font = `400 ${FONT_SIZE}px ${getComputedStyle(canvas).fontFamily || "monospace"}`;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
+      cellW = Math.max(6, ctx.measureText("M").width + 0.6);
+      cols = Math.ceil(width / cellW) + 1;
+      rows = Math.ceil(height / LINE) + 1;
+      const n = cols * rows;
+      ox = new Float32Array(n); oy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
     };
 
-    // Grey levels bucketed so we only switch fillStyle a few times per frame.
-    const LEVELS = 6;
-    const buckets: string[][] = Array.from({ length: LEVELS }, () => []);
-    const bucketPos: number[][] = Array.from({ length: LEVELS }, () => []);
-    const sparkBuckets: { ch: string; x: number; y: number; a: number }[] = [];
+    // Cloud density at a point, 0 = clear sky.
+    const density = (x: number, y: number, t: number) => {
+      // Portrait screens get relatively bigger clouds so they still read as clouds.
+      const unit = width < height ? width * 1.6 : Math.min(width, height * 1.5);
+      let d = 0;
 
-    const draw = (now: number) => {
+      for (const c of clouds) {
+        const s = c.s * unit;
+        const period = width + s * 3;
+        const bx = ((((c.x * width + t * c.speed) + s * 1.5) % period) + period) % period - s * 1.5;
+        const by = c.y * height + s * 0.35;
+        if (y > by + s * 0.1 || y < by - s * 1.2 || x < bx - s * 1.1 || x > bx + s * 1.1) continue;
+        let f = 0;
+        for (const p of c.puffs) {
+          const dx = (x - (bx + p.x * s)) / (p.r * s);
+          const dy = (y - (by + p.y * s)) / (p.r * s);
+          const q = 1 - (dx * dx + dy * dy);
+          if (q > 0) f += q * q;
+        }
+        const under = (y - (by - s * 0.06)) / (s * 0.16);
+        if (under > 0) f *= Math.max(0, 1 - under);
+        const lit = 0.45 + 0.55 * Math.min(1, Math.max(0, (y - (by - s * 0.9)) / (s * 0.9)));
+        d = Math.max(d, f * lit);
+      }
+
+      // Bottom bank.
+      const bankY = height * 1.02;
+      const bankUnit = Math.max(Math.min(height, width * 0.7), height * 0.42) * 0.95;
+      if (y > bankY - bankUnit * 0.4) {
+        const period = width * 1.25;
+        let f = 0;
+        for (const p of bank) {
+          const px = ((((p.x * period + t * 3) % period) + period) % period) - width * 0.125;
+          const r = p.r * bankUnit;
+          const dx = (x - px) / (r * 1.25), dy = (y - bankY) / r;
+          const q = 1 - (dx * dx + dy * dy);
+          if (q > 0) f += q * q;
+        }
+        const lit = 0.4 + 0.6 * Math.min(1, Math.max(0, (y - (bankY - bankUnit * 0.3)) / (bankUnit * 0.3)));
+        d = Math.max(d, f * lit);
+      }
+
+      // Soft tone curve so dense cores stay rare.
+      d = 1 - Math.exp(-1.5 * d);
+      if (d < 0.04) return 0;
+      // Fluffy, slowly churning edges.
+      d += (noise(x / 30, y / 22, t * 0.12) - 0.5) * 0.5 * Math.min(1, 4 * d * (1 - d) + 0.15);
+      return d;
+    };
+
+    const draw = (now: number, dt: number) => {
       const t = reduceMotion ? 0 : (now - start) / 1000;
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < LEVELS; i++) { buckets[i].length = 0; bucketPos[i].length = 0; }
-      sparkBuckets.length = 0;
-
-      while (trail.length && now - trail[0].t > TRAIL_LIFE) trail.shift();
 
       const cx = width / 2, cy = height / 2;
-      const clearW = Math.min(width * 0.36, 380), clearH = Math.min(height * 0.24, 190);
-      const r2 = CURSOR_RADIUS * CURSOR_RADIUS;
+      const rx = Math.min(width * 0.34, 430), ry = Math.min(height * 0.2, 175);
+      const R2 = CURSOR_RADIUS * CURSOR_RADIUS;
+      const pushing = mouse.active > 0 && !reduceMotion;
+      const moving = pushing || energy > 0.02;
+      const k = 38, damp = 7.5;
+      let e = 0;
 
       for (let row = 0; row < rows; row++) {
-        const y = row * CELL_H;
+        const y = row * LINE + LINE / 2;
         for (let col = 0; col < cols; col++) {
-          const x = col * CELL_W;
+          const i = row * cols + col;
+          const x = col * cellW + cellW / 2;
 
-          // Cursor influence: strongest at the newest trail points.
-          let touch = 0;
-          for (let k = 0; k < trail.length; k++) {
-            const p = trail[k];
-            const dx = x - p.x, dy = y - p.y;
-            const d2 = dx * dx + dy * dy;
-            if (d2 > r2) continue;
-            const life = 1 - (now - p.t) / TRAIL_LIFE;
-            touch = Math.max(touch, (1 - d2 / r2) * life);
-          }
-
-          // Clouds: soft union of puffs, flat bottoms, fluffy noisy edges.
-          let d = 0;
-          for (const c of clouds) {
-            const scale = c.size * Math.min(170, width * 0.14);
-            const span = width + scale * 4;
-            const bx = ((c.fx * span + t * c.speed) % span) - scale * 2;
-            const by = c.fy * height;
-            if (y > by + scale * 0.25 || y < by - scale * 1.6 || x < bx - scale * 1.5 || x > bx + scale * 1.5) continue;
-            let f = 0;
-            for (const p of c.puffs) {
-              const dx = (x - (bx + p.ox * scale)) / (p.r * scale);
-              const dy = (y - (by + p.oy * scale)) / (p.r * scale);
-              const q = 1 - (dx * dx + dy * dy);
-              if (q > 0) f += q * q;
+          // Springy displacement: the cursor shoves characters, they wobble back.
+          if (moving && dt > 0) {
+            if (pushing) {
+              const dx = x - mouse.x, dy = y - mouse.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < R2) {
+                const dist = Math.sqrt(d2) || 1;
+                const f = (1 - dist / CURSOR_RADIUS) ** 2;
+                vx[i] += ((dx / dist) * 260 + mouse.vx * 0.35) * f * dt * 8;
+                vy[i] += ((dy / dist) * 260 + mouse.vy * 0.35) * f * dt * 8;
+              }
             }
-            // Flatten the underside.
-            const under = (y - by) / (scale * 0.22);
-            if (under > 0) f *= Math.max(0, 1 - under);
-            // Lit from above: lighter tops, denser undersides.
-            const shade = 0.55 + 0.5 * Math.min(1, Math.max(0, (y - (by - scale * 1.1)) / (scale * 1.1)));
-            d = Math.max(d, f * shade);
-          }
-          d = Math.min(1, d * 0.85) + (fbm(x / 38, y / 30, t * 0.15) - 0.5) * 0.55;
-          // Keep a calm pocket behind the hero copy.
-          const ex = (x - cx) / clearW, ey = (y - cy) / clearH;
-          const pocket = Math.min(1, Math.max(0, Math.sqrt(ex * ex + ey * ey) - 0.55) * 1.6);
-          d = (d - 0.12) * pocket;
-          // The cursor parts the cloud a little.
-          d -= touch * 0.55;
-
-          if (touch > 0.08) {
-            const flick = noise(col * 0.9, row * 0.9, now * 0.006);
-            if (flick > 0.45) {
-              const ch = SPARKS[Math.floor(flick * 97 + touch * 13) % SPARKS.length];
-              sparkBuckets.push({ ch, x, y, a: Math.min(0.55, touch * 0.7) * (0.35 + 0.65 * pocket) });
-            }
-            continue;
+            vx[i] += (-k * ox[i] - damp * vx[i]) * dt;
+            vy[i] += (-k * oy[i] - damp * vy[i]) * dt;
+            ox[i] = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, ox[i] + vx[i] * dt));
+            oy[i] = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, oy[i] + vy[i] * dt));
+            const ei = Math.abs(ox[i]) + Math.abs(oy[i]) + (Math.abs(vx[i]) + Math.abs(vy[i])) * 0.05;
+            if (ei > e) e = ei;
           }
 
-          if (d <= 0.02) continue;
+          const d = density(x, y, t);
+          if (d <= 0.06) continue;
+
+          // Fade (not erase) characters near the copy so the hero stays calm.
+          const ex = (x - cx) / rx, ey = (y - cy) / ry;
+          const fadeIn = Math.min(1, Math.max(0, (Math.sqrt(ex * ex + ey * ey) - 0.85) * 1.4));
+          if (fadeIn <= 0.02) continue;
+
+          const off = Math.abs(ox[i]) + Math.abs(oy[i]);
           const v = Math.min(0.999, d);
-          const ch = RAMP[Math.floor(v * (RAMP.length - 1)) + 1] ?? RAMP[RAMP.length - 1];
-          const level = Math.min(LEVELS - 1, Math.floor(v * LEVELS));
-          buckets[level].push(ch);
-          bucketPos[level].push(x, y);
+          // Disturbed characters thin out a step or two.
+          const idx = Math.max(1, Math.floor(v * (RAMP.length - 1)) + 1 - Math.min(3, Math.floor(off / 6)));
+          const ch = RAMP[Math.min(RAMP.length - 1, idx)];
+          const alpha = (0.14 + 0.62 * v * v) * fadeIn;
+          ctx.fillStyle = `rgba(12,12,12,${alpha.toFixed(2)})`;
+          ctx.fillText(ch, x + ox[i], y + oy[i]);
         }
       }
 
-      for (let i = 0; i < LEVELS; i++) {
-        const chars = buckets[i];
-        if (!chars.length) continue;
-        ctx.fillStyle = `rgba(10,10,10,${0.18 + (i / (LEVELS - 1)) * 0.72})`;
-        const pos = bucketPos[i];
-        for (let j = 0; j < chars.length; j++) ctx.fillText(chars[j], pos[j * 2], pos[j * 2 + 1]);
-      }
-      for (const s of sparkBuckets) {
-        ctx.fillStyle = `rgba(10,10,10,${s.a})`;
-        ctx.fillText(s.ch, s.x, s.y);
-      }
+      if (moving) energy = e;
+      mouse.active = Math.max(0, mouse.active - dt);
+      mouse.vx *= 0.85;
+      mouse.vy *= 0.85;
     };
 
     const loop = (now: number) => {
       if (!running) return;
-      // ~30fps is plenty for drifting clouds and keeps it light.
-      if (now - last > 33) { draw(now); last = now; }
+      if (now - last > 30) { draw(now, Math.min(0.05, (now - last) / 1000)); last = now; }
       raf = requestAnimationFrame(loop);
     };
 
     const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
-      trail.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, t: performance.now() });
-      if (trail.length > 40) trail.shift();
-      if (reduceMotion) draw(performance.now());
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      if (mouse.x > -9000) { mouse.vx = (x - mouse.x) * 30; mouse.vy = (y - mouse.y) * 30; }
+      mouse.x = x; mouse.y = y;
+      mouse.active = 0.12;
     };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
 
     const onVisibility = () => {
-      running = !document.hidden && !reduceMotion;
+      running = !document.hidden;
       cancelAnimationFrame(raf);
-      if (running) raf = requestAnimationFrame(loop);
+      if (running) { last = performance.now(); raf = requestAnimationFrame(loop); }
     };
 
     resize();
-    draw(performance.now());
-    const ro = new ResizeObserver(() => { resize(); draw(performance.now()); });
+    draw(performance.now(), 0);
+    document.fonts?.ready.then(() => { resize(); draw(performance.now(), 0); });
+    const ro = new ResizeObserver(() => { resize(); draw(performance.now(), 0); });
     ro.observe(canvas);
     window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
     onVisibility();
 
@@ -218,6 +247,7 @@ export default function AsciiClouds({ className }: { className?: string }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
