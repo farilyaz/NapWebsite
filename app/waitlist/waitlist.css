@@ -17,3 +17,6 @@
 .nap-waitlist-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .nap-waitlist-success { text-align: left; }
 .nap-waitlist-success h1:focus { outline: none; }
+.nap-waitlist-success p { margin: 10px 0 0; color: var(--nap-muted); font-size: 14px; line-height: 1.6; }
+.nap-waitlist-back { display: inline-block; margin-top: 18px; color: var(--nap-foreground); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c8c8c8; }
+.nap-waitlist-back:hover { text-decoration-color: currentColor; }

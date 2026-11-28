@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 type Submission = { status: "idle" | "pending" | "success" | "error"; message: string };
@@ -35,6 +36,8 @@ export default function WaitlistForm() {
       {complete ? (
         <div className="nap-waitlist-success" role="status">
           <h1 id="waitlist-title" tabIndex={-1} ref={(node) => node?.focus({ preventScroll: true })}>You’re on the list.</h1>
+          <p>We’ll email you as soon as Nap reaches your platform.</p>
+          <Link href="/" className="nap-waitlist-back">Back to Nap</Link>
         </div>
       ) : (
         <div className="nap-waitlist-panel">
