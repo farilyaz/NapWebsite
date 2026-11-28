@@ -1,24 +1,38 @@
-@import "tailwindcss";
+/* The whole site is two white pages, so this is a small reset plus shared basics
+   (it replaces Tailwind and the old multi-page stylesheets). */
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
 
 :root {
-  --nap-background: #101010;
-  --nap-foreground: #f0f0f0;
-  --nap-muted: #bababa;
-  --nap-subtle: #a0a0a0;
-  --nap-border: #333;
-  --nap-error: #ff918a;
-  color-scheme: dark;
+  --nap-background: #ffffff;
+  --nap-foreground: #0a0a0a;
+  --nap-muted: #7a7a7a;
+  color-scheme: light;
   background: var(--nap-background);
   color: var(--nap-foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-body { margin: 0; background: var(--nap-background); color: var(--nap-foreground); }
-html { scroll-behavior: auto; }
-html, body { overscroll-behavior-y: none; }
-img {
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-user-drag: none;
-  -webkit-touch-callout: none;
-}
+
+html, body { min-height: 100%; overscroll-behavior-y: none; }
+body { display: flex; flex-direction: column; min-height: 100svh; background: var(--nap-background); color: var(--nap-foreground); }
+
+h1, h2, h3, p { overflow-wrap: break-word; }
+h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit; background: transparent; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
 ::selection { background: #dedede; color: #111; }
+:focus-visible { outline: 2px solid var(--nap-foreground); outline-offset: 4px; }
+
+/* Shared macOS download button (the homepage restyles it). */
+.nap-mac-download { display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; }
+.nap-mac-download img { flex-shrink: 0; transform: translateY(-2px); } /* optical alignment of the Apple mark */

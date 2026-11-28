@@ -22,50 +22,12 @@ export const pages = {
     description: "Download Nap for macOS. Bring Claude Code, Codex, and Cursor into one native workspace for projects, agent conversations, and code review.",
     keywords: ["nap download", "download nap", "nap agents", "nap codes", "nap code download", "nap for mac", "nap macos download", "nap AI coding agents", "AI coding app for Mac", "AI coding workspace", "coding agent interface", "agentic coding", "Claude Code", "Codex", "Cursor"],
   },
-  blogs: {
-    path: "/blogs", title: pageTitle("Blogs"),
-    description: "Ideas, workflows, and the thinking behind Nap. Read about coding agents, the native Mac workspace, and our vision for the future.",
-    keywords: ["Nap blog", "AI coding agents", "native Mac app", "coding workspace"],
-  },
-  parallel: {
-    category: "Workflows", readingMinutes: 5,
-    headline: "Parallel Coding Agents: A Practical Workflow Guide",
-    path: "/blogs/parallel-coding-agents", title: pageTitle("Parallel Coding Agents: A Practical Workflow Guide"),
-    description: "Learn how to divide coding tasks, isolate agents with Git worktrees, and review parallel changes. A practical guide from Nap, the AI coding app for Mac.",
-    keywords: ["Nap parallel agents", "parallel coding agents", "Git worktrees", "multi-agent coding workflow"],
-    published: "2026-10-30",
-  },
-  ade: {
-    category: "The Nap app", readingMinutes: 4,
-    headline: "Nap and the Agentic Development Environment",
-    path: "/blogs/nap-agentic-development-environment", title: pageTitle("Agentic Development Environment for Mac"),
-    description: "What is an agentic development environment? Explore how the Nap app brings coding agents, project conversations, and code review into one Mac workspace.",
-    keywords: ["Nap ADE", "agentic development environment", "Nap agent", "Nap app", "AI coding workspace for Mac"],
-    published: "2026-10-30",
-  },
-  vision: {
-    category: "From the team", readingMinutes: 5,
-    headline: "Why We Made This App",
-    path: "/blogs/why-we-made-nap", title: pageTitle("Why We Made This App"),
-    description: "Why we are building Nap: a calmer home for coding agents today, and a long-term vision for cloud workspaces, continuity, and more thoughtful collaboration.",
-    keywords: ["Nap app", "why Nap", "Nap coding agents", "cloud coding workspace", "Nap vision"],
-    published: "2026-11-01",
-  },
-  apply: {
-    path: "/apply", title: pageTitle("Apply"),
-    description: "Applications to join the Nap team are closed at the moment. Visit Nap for product news and updates.",
-    keywords: ["Nap team", "apply to Nap", "build with Nap"],
-  },
 };
-
-export const blogPosts = [pages.vision, pages.parallel, pages.ade];
 
 type Page = (typeof pages)[keyof typeof pages];
 const absolute = (path: string) => new URL(path, site.url).toString();
 const organizationId = `${site.url}/#organization`;
 const websiteId = `${site.url}/#website`;
-const authorId = `${site.url}/#author`;
-const author = { "@type": "Person", "@id": authorId, name: "@farilyaz", url: "https://x.com/farilyaz", sameAs: ["https://x.com/farilyaz"] };
 
 export const indexing: Metadata["robots"] = {
   index: isIndexable,
@@ -73,16 +35,14 @@ export const indexing: Metadata["robots"] = {
   googleBot: { index: isIndexable, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
-export function pageMetadata(page: Page, article = false): Metadata {
+export function pageMetadata(page: Page): Metadata {
   return {
     title: { absolute: page.title },
     description: page.description,
-    ...(article ? { authors: [{ name: "@farilyaz", url: "https://x.com/farilyaz" }] } : {}),
     keywords: [...brandKeywords, ...page.keywords],
     alternates: { canonical: page.path },
     openGraph: {
-      type: article ? "article" : "website",
-      ...(article && "published" in page ? { publishedTime: page.published } : {}),
+      type: "website",
       title: page.title,
       description: page.description,
       url: page.path,
@@ -93,7 +53,7 @@ export function pageMetadata(page: Page, article = false): Metadata {
     twitter: {
       card: "summary_large_image",
       site: "@nap_cx",
-      creator: article ? "@farilyaz" : "@nap_cx",
+      creator: "@nap_cx",
       title: page.title,
       description: page.description,
       images: [{ url: site.image, alt: "Nap — Native AI coding app for Mac" }],
@@ -101,28 +61,15 @@ export function pageMetadata(page: Page, article = false): Metadata {
   };
 }
 
-// Shared entity definitions make each page understandable on its own, including
-// articles reached directly from search. Only published facts belong here.
+// Shared entity definitions describe Nap to search engines and AI crawlers.
+// Only published facts belong here.
 export function siteSchema() {
   return {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "Organization", "@id": organizationId, name: site.name, alternateName: site.alternateName, url: site.url, logo: { "@type": "ImageObject", url: absolute(site.logo), width: 256, height: 256 }, sameAs: ["https://x.com/nap_cx"] },
-      author,
       { "@type": "WebSite", "@id": websiteId, name: site.name, alternateName: [site.alternateName, "nap.cx"], url: site.url, description: site.description, publisher: { "@id": organizationId }, inLanguage: "en" },
     ],
-  };
-}
-
-function breadcrumbSchema(page: Page) {
-  const items = [{ name: "Nap", item: absolute("/") }];
-  if (page.path.startsWith("/blogs")) items.push({ name: "Blogs", item: absolute(pages.blogs.path) });
-  const post = blogPosts.find((post) => post.path === page.path);
-  if (post) items.push({ name: post.headline, item: absolute(page.path) });
-  if (page === pages.apply) items.push({ name: "Apply", item: absolute(page.path) });
-  return {
-    "@type": "BreadcrumbList", "@id": `${absolute(page.path)}#breadcrumbs`,
-    itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item })),
   };
 }
 
@@ -131,12 +78,11 @@ function webPageSchema(page: Page, type = "WebPage") {
     "@type": type, "@id": `${absolute(page.path)}#webpage`, url: absolute(page.path),
     name: page.title, description: page.description, inLanguage: "en",
     isPartOf: { "@id": websiteId }, publisher: { "@id": organizationId },
-    ...(page.path !== "/" ? { breadcrumb: { "@id": `${absolute(page.path)}#breadcrumbs` } } : {}),
   };
 }
 
 function softwareSchema() {
-  return { "@type": "SoftwareApplication", "@id": `${site.url}/#app`, name: site.name, alternateName: site.alternateName, url: site.url, applicationCategory: "DeveloperApplication", applicationSubCategory: "AI coding agent workspace", operatingSystem: "macOS", description: site.description, disambiguatingDescription: "Nap at nap.cx is a native Mac workspace for AI coding agents, project conversations, and code review.", image: absolute(site.image), screenshot: absolute("/nap-task-workspace-5183.webp"), downloadUrl: macDownloadUrl, publisher: { "@id": organizationId }, featureList: ["Native coding agent interface", "Project conversations", "Agent selection", "Code change review"], potentialAction: { "@type": "DownloadAction", name: "Download Nap for macOS", target: macDownloadUrl } };
+  return { "@type": "SoftwareApplication", "@id": `${site.url}/#app`, name: site.name, alternateName: site.alternateName, url: site.url, applicationCategory: "DeveloperApplication", applicationSubCategory: "AI coding agent workspace", operatingSystem: "macOS", description: site.description, disambiguatingDescription: "Nap at nap.cx is a native Mac workspace for AI coding agents, project conversations, and code review.", image: absolute(site.image), screenshot: absolute("/nap-task-workspace-1448-c180acb5.webp"), downloadUrl: macDownloadUrl, publisher: { "@id": organizationId }, featureList: ["Native coding agent interface", "Project conversations", "Agent selection", "Code change review"], potentialAction: { "@type": "DownloadAction", name: "Download Nap for macOS", target: macDownloadUrl } };
 }
 
 export function homeSchema() {
@@ -148,43 +94,4 @@ export function homeSchema() {
       softwareSchema(),
     ],
   };
-}
-
-export function blogSchema() {
-  const blogId = `${site.url}/blogs#blog`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      { ...webPageSchema(pages.blogs, "CollectionPage"), mainEntity: { "@id": blogId } },
-      breadcrumbSchema(pages.blogs),
-      { "@type": "Blog", "@id": blogId, name: "Nap Blog", url: absolute(pages.blogs.path), description: pages.blogs.description, inLanguage: "en", publisher: { "@id": organizationId },
-        blogPost: blogPosts.map((page) => ({ "@type": "BlogPosting", "@id": `${absolute(page.path)}#article`, url: absolute(page.path), headline: page.headline })),
-      },
-    ],
-  };
-}
-
-export function articleSchema(page: (typeof blogPosts)[number]) {
-  const articleId = `${absolute(page.path)}#article`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      { ...webPageSchema(page), mainEntity: { "@id": articleId } },
-      breadcrumbSchema(page),
-      { "@type": "BlogPosting", "@id": articleId,
-        headline: page.headline,
-        datePublished: page.published, articleSection: page.category,
-        description: page.description, url: absolute(page.path),
-        image: { "@type": "ImageObject", url: absolute(site.image), width: 1200, height: 630 },
-        mainEntityOfPage: { "@id": `${absolute(page.path)}#webpage` },
-        author: { "@id": authorId }, publisher: { "@id": organizationId },
-        isPartOf: { "@id": `${site.url}/blogs#blog` }, about: { "@id": `${site.url}/#app` }, inLanguage: "en",
-      },
-      softwareSchema(),
-    ],
-  };
-}
-
-export function applySchema() {
-  return { "@context": "https://schema.org", "@graph": [webPageSchema(pages.apply), breadcrumbSchema(pages.apply)] };
 }

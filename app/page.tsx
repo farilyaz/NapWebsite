@@ -1,12 +1,10 @@
 import type { Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import StructuredData from "./components/structured-data";
 import AsciiClouds from "./components/ascii-clouds";
 import NapDownloadCta from "./components/nap-download-cta";
 import { pages, pageMetadata, homeSchema } from "./lib/seo";
-import "./contrast.css";
 import styles from "./home-white.module.css";
 
 const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
@@ -16,7 +14,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Home() {
   return (
-    <main className={`contrast-page ${styles.page} ${mono.variable}`}>
+    <main className={`${styles.page} ${mono.variable}`}>
       <StructuredData data={homeSchema()} />
       <AsciiClouds className={styles.clouds} />
       <section className={styles.hero} aria-labelledby="nap-title">
@@ -33,7 +31,7 @@ export default function Home() {
           <span className={styles.forMac}><NapDownloadCta location="hero" /></span>
           <span className={styles.forOthers}>
             <Link className={styles.waitlist} href="/waitlist" prefetch={false}>
-              Join the Waitlist <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+              Join the Waitlist <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
             </Link>
           </span>
         </div>

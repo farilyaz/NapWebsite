@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Geist_Mono } from "next/font/google";
 import AsciiClouds from "../components/ascii-clouds";
+import images from "../lib/image-assets.json";
 import WaitlistForm from "./waitlist-form";
-import "../contrast.css";
 import styles from "../home-white.module.css";
 import "./waitlist.css";
 
@@ -19,11 +19,11 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function WaitlistPage() {
   return (
-    <main className={`contrast-page ${styles.page} ${mono.variable} nap-waitlist-page`}>
+    <main className={`${styles.page} ${mono.variable} nap-waitlist-page`}>
       <AsciiClouds className={styles.clouds} />
       <div className="nap-waitlist-card">
         <Link href="/" className="nap-waitlist-home" aria-label="Nap home">
-          <img src="/nap-ghost-mark.png" width={44} height={44} alt="" />
+          <img src={images["nap-ghost-mark.png"].src} width={44} height={44} alt="" />
         </Link>
         <WaitlistForm />
       </div>

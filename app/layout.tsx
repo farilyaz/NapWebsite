@@ -4,8 +4,6 @@ import { Geist } from "next/font/google";
 import Script from "next/script";
 import StructuredData from "./components/structured-data";
 import "./globals.css";
-import "./halftone.css";
-import "./oniki.css";
 
 const sans = Geist({ subsets: ["latin"], display: "swap", variable: "--font-geist" });
 
@@ -26,7 +24,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101010",
+  themeColor: "#ffffff",
 };
 
 // Flags anything that isn't a Mac desktop (Windows, Linux, phones, iPads) before hydration,
@@ -38,9 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`oniki h-full antialiased ${sans.variable}`}
+      className={sans.variable}
     >
-      <body className="min-h-full flex flex-col"><Script id="nap-platform" strategy="beforeInteractive">{platformScript}</Script><StructuredData data={siteSchema()} />{children}</body>
+      <body><Script id="nap-platform" strategy="beforeInteractive">{platformScript}</Script><StructuredData data={siteSchema()} />{children}</body>
     </html>
   );
 }

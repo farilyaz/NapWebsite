@@ -1,10 +1,9 @@
-import NapFooter from "./components/nap-footer";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageTitle } from "./lib/seo";
-import NapHeader from "./components/nap-header";
-import "./contrast.css";
-import "./not-found.css";
+import images from "./lib/image-assets.json";
+import styles from "./home-white.module.css";
+import "./waitlist/waitlist.css";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle("Page Not Found") },
@@ -16,19 +15,20 @@ export const metadata: Metadata = {
   twitter: null,
 };
 
+// Same quiet card as the waitlist, without the clouds.
 export default function NotFound() {
   return (
-    <main className="contrast-page nap-not-found">
-      <NapHeader />
-      <section className="nap-lost" aria-labelledby="lost-title">
-        <h1 className="nap-lost-code" aria-label="404 — Page not found">
-          404
-        </h1>
-        <h2 id="lost-title">Page not found.</h2>
-        <p className="nap-lost-description">The page you’re looking for isn’t here.</p>
-        <Link href="/" className="nap-download nap-lost-home">Back to home</Link>
-      </section>
-      <NapFooter />
+    <main className={`${styles.page} nap-waitlist-page`}>
+      <div className="nap-waitlist-card">
+        <Link href="/" className="nap-waitlist-home" aria-label="Nap home">
+          <img src={images["nap-ghost-mark.png"].src} width={44} height={44} alt="" />
+        </Link>
+        <div className="nap-waitlist-success">
+          <h1>Page not found.</h1>
+          <p>The page you’re looking for isn’t here.</p>
+          <Link href="/" className="nap-waitlist-back">Back to Nap</Link>
+        </div>
+      </div>
     </main>
   );
 }

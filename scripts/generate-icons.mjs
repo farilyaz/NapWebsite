@@ -82,5 +82,5 @@ for (const s of [192, 256, 512]) {
   await writeFile(resolve(root, `public/nap-ghost-icon-${s}.png`), await render(s, { padding: 0.12, background: white }));
 }
 // Background-free mark for in-page use (e.g. the waitlist logo).
-await writeFile(resolve(root, "public/nap-ghost-mark.png"), await render(192, { padding: 0.04, background: clear }));
+await writeFile(resolve(root, "public/nap-ghost-mark.png"), await render(96, { padding: 0.04, background: clear }));
 console.log("icons written");

@@ -6,16 +6,14 @@ import sharp from "sharp";
 const root = resolve(import.meta.dirname, "..");
 const sources = [
   "apple-mark.svg",
-  "nap-ghost-header.png", "nap-ghost-icon-192.png", "nap-ghost-icon-256.png", "nap-ghost-icon-512.png",
-  ...[480, 828, 1448, 2560, 5183].map(width => `nap-task-workspace-${width}.webp`),
-  ...["parallel", "conversation", "queue"].map(detail => `nap-blog-${detail}.webp`),
+  "nap-ghost-icon-192.png", "nap-ghost-icon-256.png", "nap-ghost-icon-512.png", "nap-ghost-mark.png",
 ];
 const manifest = {};
 for (const source of sources) {
   const path = resolve(root, "public", source);
   const original = await readFile(path);
   const metadata = await sharp(original).metadata();
-  const format = source === "nap-ghost-header.png" ? "webp" : metadata.format;
+  const format = metadata.format;
   const candidate = format === "svg" ? original : format === "png"
     ? await sharp(original).png({ compressionLevel: 9, adaptiveFiltering: true }).toBuffer()
     : await sharp(original).webp({ lossless: true, effort: 6 }).toBuffer();
