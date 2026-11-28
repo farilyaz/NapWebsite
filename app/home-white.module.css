@@ -25,7 +25,7 @@
 .hero {
   position: relative;
   z-index: 1;
-  width: min(650px, 88%);
+  width: min(820px, 92%);
   text-align: center;
 }
 
@@ -41,12 +41,12 @@
 .hero h1 {
   margin: 0;
   color: var(--nap-muted);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-align: justify;
-  text-wrap: wrap;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
   font-kerning: normal;
 }
 
@@ -56,14 +56,13 @@
 }
 
 @media (max-width: 1000px) {
-  .hero { width: min(620px, 88%); }
-  .hero h1 { font-size: 24px; }
+  .hero { width: 94%; }
+  .hero h1 { font-size: clamp(20px, 2.9vw, 30px); }
 }
 
 @media (max-width: 700px) {
   .onboard { margin-bottom: 20px; }
-  /* Justified text leaves wide gaps on narrow screens. */
-  .hero h1 { text-align: left; }
+  .hero h1 { font-size: 24px; }
 }
 
 .cta {

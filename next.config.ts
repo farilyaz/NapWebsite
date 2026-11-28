@@ -2,6 +2,13 @@ import type { NextConfig } from "next";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
+const retiredPaths = [
+  "/blogs", "/blogs/:path*",
+  "/apply", "/signing-test",
+  "/about", "/bet", "/docs", "/download", "/enterprise",
+  "/wishlist", "/mobile-wishlist",
+];
+
 const nextConfig: NextConfig = {
   experimental: {
     // Small stylesheets arrive with HTML instead of blocking first paint on another request.
@@ -16,12 +23,8 @@ const nextConfig: NextConfig = {
     }));
     return [
       ...legacyHostRedirects,
-      { source: "/blogs/nap-download", destination: "/blogs/why-we-made-nap", permanent: true },
-      ...["/blogs/hello-nap", "/blogs/why"].map((source) => ({
-        source,
-        destination: "/blogs/nap-agentic-development-environment",
-        permanent: true,
-      })),
+      // Retired pages (some still ranked in search) permanently redirect home so their link equity carries over.
+      ...retiredPaths.map((source) => ({ source, destination: "/", permanent: true })),
     ];
   },
   async headers() {
