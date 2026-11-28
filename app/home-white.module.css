@@ -25,14 +25,16 @@
 .hero {
   position: relative;
   z-index: 1;
-  width: min(650px, 88%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(760px, 90%);
   text-align: center;
 }
 
-/* Same as main's hero: 26px Geist, muted line with a bold lead */
-/* Same pill as main's hero */
-.onboard { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 24px; padding: 6px 12px; border: 1px solid #262626; border-radius: 999px; background: transparent; }
-.onboard > span { font-size: 10px; line-height: 16px; font-weight: 450; color: var(--nap-muted); white-space: nowrap; }
+/* "Onboard your agents" pill, in mono to echo the clouds */
+.onboard { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin: 0 0 30px; padding: 6px 10px 6px 12px; border: 1px solid #262626; border-radius: 999px; background: rgba(0, 0, 0, 0.6); }
+.onboard > span { font: 400 11px/16px var(--font-geist-mono), monospace; letter-spacing: 0.01em; text-transform: lowercase; color: #9a9a9a; white-space: nowrap; }
 .onboard ul { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .onboard li { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
 .onboard img { display: block; object-fit: contain; width: 16px; height: 16px; }
@@ -40,77 +42,70 @@
 
 .hero h1 {
   margin: 0;
-  color: var(--nap-muted);
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-align: justify;
-  text-wrap: wrap;
-  font-kerning: normal;
-}
-
-.hero h1 strong {
   color: var(--nap-foreground);
-  font-weight: 600;
+  font: 400 clamp(46px, 6.6vw, 78px)/1 var(--font-instrument), Georgia, serif;
+  letter-spacing: -0.02em !important;
 }
 
-@media (max-width: 1000px) {
-  .hero { width: min(620px, 88%); }
-  .hero h1 { font-size: 24px; }
+.hero h1 em {
+  color: #a8a8a8;
+  font-style: italic;
+  padding-right: 0.04em;
 }
 
-@media (max-width: 700px) {
-  .onboard { margin-bottom: 20px; }
-  /* Justified text leaves wide gaps on narrow screens. */
-  .hero h1 { text-align: left; }
+.sub {
+  margin: 24px 0 0;
+  max-width: 380px;
+  color: #8a8a8a;
+  font: 400 15.5px/1.6 var(--font-geist), sans-serif;
+  text-wrap: balance;
 }
 
 .cta {
   display: flex;
   justify-content: center;
-  margin-top: 25px;
+  margin-top: 34px;
 }
 
-/* Same button as main: white with a little depth */
+/* White pill with a soft glow */
 .page .cta :global(a.nap-mac-download),
 .page .cta a.waitlist {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px 0 26px;
   border: 1px solid #fff;
-  font-weight: 500;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font: 500 14.5px var(--font-geist), sans-serif;
   text-decoration: none;
   white-space: nowrap;
-  min-height: 52px;
-  padding: 14px 24px;
-  gap: 11px;
-  border-radius: 14px;
-  border-color: #fff;
-  background: linear-gradient(180deg, #ffffff 0%, #e6e6e6 100%);
-  color: #0a0a0a;
-  font-size: 15px;
-  box-shadow:
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 10px 34px -10px rgba(255, 255, 255, 0.28);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.07), 0 0 44px -8px rgba(255, 255, 255, 0.4);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .page .cta :global(a.nap-mac-download):hover,
 .page .cta a.waitlist:hover {
-  border-color: #fff;
-  background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 100%);
-  box-shadow:
-    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 14px 40px -10px rgba(255, 255, 255, 0.38);
+  border-color: #ececec;
+  background: #ececec;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1), 0 0 54px -6px rgba(255, 255, 255, 0.5);
 }
 
 .page .cta :global(a.nap-mac-download) img {
-  width: 13px;
-  height: 16px;
+  width: 12px;
+  height: 14px;
   filter: none;
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .onboard { margin-bottom: 24px; }
+  .hero h1 { font-size: 44px; }
+  .sub { margin-top: 18px; font-size: 15px; }
+  .cta { margin-top: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

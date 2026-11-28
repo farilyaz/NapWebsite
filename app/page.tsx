@@ -1,5 +1,5 @@
 import type { Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import StructuredData from "./components/structured-data";
@@ -10,13 +10,14 @@ import "./contrast.css";
 import styles from "./home-white.module.css";
 
 const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", variable: "--font-instrument" });
 
 export const metadata = pageMetadata(pages.home);
 export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function Home() {
   return (
-    <main className={`contrast-page ${styles.page} ${mono.variable}`}>
+    <main className={`contrast-page ${styles.page} ${mono.variable} ${serif.variable}`}>
       <StructuredData data={homeSchema()} />
       <AsciiClouds className={styles.clouds} theme="dark" />
       <section className={styles.hero} aria-labelledby="nap-title">
@@ -28,12 +29,13 @@ export default function Home() {
             <li><img className={styles.cursorLogo} src="/cursor-logo-8bc30dd7.webp" alt="Cursor" width={16} height={16} /></li>
           </ul>
         </div>
-        <h1 id="nap-title"><strong>Your coding agents, all together.</strong> Nap brings Claude Code, Codex, and Cursor into one native Mac app.</h1>
+        <h1 id="nap-title">Your coding agents,<br /><em>all together.</em></h1>
+        <p className={styles.sub}>Nap brings Claude Code, Codex, and Cursor into one native Mac app.</p>
         <div className={styles.cta}>
           <span className={styles.forMac}><NapDownloadCta location="hero" /></span>
           <span className={styles.forOthers}>
             <Link className={styles.waitlist} href="/waitlist" prefetch={false}>
-              Join the Waitlist <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+              Join the Waitlist <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
             </Link>
           </span>
         </div>
