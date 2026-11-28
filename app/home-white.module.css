@@ -1,0 +1,90 @@
+.page {
+  --nap-background: #ffffff;
+  --nap-foreground: #0a0a0a;
+  --nap-muted: #8a8a8a;
+  display: flex;
+  flex: 1;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--nap-foreground);
+}
+
+.hero {
+  width: min(720px, 88%);
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+
+.hero p {
+  margin: 22px auto 0;
+  max-width: 440px;
+  color: var(--nap-muted);
+  font-size: clamp(16px, 2vw, 19px);
+  font-weight: 450;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* Same button as main, flipped to black with a little depth */
+.page .cta :global(a.nap-mac-download) {
+  display: inline-flex !important;
+  min-height: 52px;
+  padding: 14px 24px;
+  gap: 11px;
+  border-radius: 14px;
+  border-color: #0a0a0a;
+  background: linear-gradient(180deg, #2a2a2a 0%, #0a0a0a 100%);
+  color: #fff;
+  font-size: 15px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.page .cta :global(a.nap-mac-download):hover {
+  border-color: #000;
+  background: linear-gradient(180deg, #333 0%, #000 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 18px 38px -10px rgba(0, 0, 0, 0.5);
+}
+
+.page .cta :global(a.nap-mac-download):active {
+  transform: translateY(0);
+}
+
+.page .cta :global(a.nap-mac-download) img {
+  width: 13px;
+  height: 16px;
+  filter: invert(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page .cta :global(a.nap-mac-download) { transition: none; }
+  .page .cta :global(a.nap-mac-download):hover { transform: none; }
+}
+
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: #fff;
+}
