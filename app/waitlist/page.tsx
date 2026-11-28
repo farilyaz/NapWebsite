@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Instrument_Serif } from "next/font/google";
 import AsciiClouds from "../components/ascii-clouds";
 import images from "../lib/image-assets.json";
 import WaitlistForm from "./waitlist-form";
@@ -9,6 +9,7 @@ import styles from "../home-white.module.css";
 import "./waitlist.css";
 
 const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", variable: "--font-instrument" });
 
 export const metadata: Metadata = {
   title: { absolute: "Nap | Waitlist" },
@@ -20,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function WaitlistPage() {
   return (
-    <main className={`contrast-page ${styles.page} ${mono.variable} nap-waitlist-page`}>
+    <main className={`contrast-page ${styles.page} ${mono.variable} ${serif.variable} nap-waitlist-page`}>
       <AsciiClouds className={styles.clouds} />
       <div className="nap-waitlist-card">
         <Link href="/" className="nap-waitlist-home" aria-label="Nap home">

@@ -2,17 +2,19 @@
 .nap-waitlist-home { display: inline-flex; margin: 0 0 22px -4px; }
 .nap-waitlist-home img { display: block; }
 .nap-waitlist-intro { margin-bottom: 26px; }
-.nap-waitlist-intro h1, .nap-waitlist-success h1 { margin: 0; color: var(--nap-foreground); font-size: 26px; font-weight: 600; line-height: 1.3; }
+.nap-waitlist-intro h1, .nap-waitlist-success h1 { margin: 0; color: var(--nap-foreground); font: 400 40px/1.05 var(--font-instrument), Georgia, serif; letter-spacing: -0.015em; }
 .nap-waitlist-intro p { margin: 10px 0 0; color: var(--nap-muted); font-size: 14px; line-height: 1.6; }
 .nap-waitlist-field + .nap-waitlist-field { margin-top: 16px; }
-.nap-waitlist-field label { display: block; margin-bottom: 7px; color: var(--nap-muted); font-size: 13px; }
-.nap-waitlist-field input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #e2e2e2; border-radius: 12px; background: rgba(255, 255, 255, 0.92); color: var(--nap-foreground); font: inherit; font-size: 16px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.nap-waitlist-field label { display: block; margin: 0 0 7px 20px; color: var(--nap-muted); font-size: 13px; }
+.nap-waitlist-field input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 20px; border: 1px solid #e2e2e2; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--nap-foreground); font: inherit; font-size: 16px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
 .nap-waitlist-field input::placeholder { color: #b4b4b4; }
 .nap-waitlist-field input:focus { border-color: #0a0a0a; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06); }
-.nap-waitlist-form-wrap button { width: 100%; min-height: 50px; margin-top: 22px; padding: 12px 16px; border: 1px solid #0a0a0a; border-radius: 14px; background: linear-gradient(180deg, #2a2a2a 0%, #0a0a0a 100%); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 2px rgba(0,0,0,.2), 0 10px 28px -8px rgba(0,0,0,.45); transition: background .2s ease, box-shadow .2s ease; }
-.nap-waitlist-form-wrap button:hover { background: linear-gradient(180deg, #333 0%, #000 100%); }
+.nap-waitlist-form-wrap button { width: 100%; min-height: 50px; margin-top: 22px; padding: 12px 16px; border: 1px solid #0a0a0a; border-radius: 999px; background: #0a0a0a; color: #fff; font: 500 14.5px var(--font-geist), sans-serif; cursor: pointer; box-shadow: 0 0 0 5px rgba(0,0,0,.05), 0 14px 34px -12px rgba(0,0,0,.45); transition: background .2s ease, box-shadow .2s ease; }
+.nap-waitlist-form-wrap button:hover { background: #2a2a2a; border-color: #2a2a2a; }
 .nap-waitlist-form-wrap button:disabled { opacity: .65; cursor: wait; }
 .nap-waitlist-status { margin: 12px 0 0; color: #c2362c; font-size: 13px; }
 .nap-waitlist-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .nap-waitlist-success { text-align: left; }
 .nap-waitlist-success h1:focus { outline: none; }
+/* Soft backdrop so the clouds fade out behind the form. */
+.nap-waitlist-card::before { content: ""; position: absolute; inset: -60px -50px; z-index: -1; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.94) 55%, rgba(255, 255, 255, 0)); pointer-events: none; }
