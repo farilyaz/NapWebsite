@@ -6,8 +6,10 @@ import { useEffect, useRef } from "react";
 const RAMP = " .:-=+*#%@";
 const FONT_SIZE = 10;
 const LINE = 12;
-const CURSOR_RADIUS = 110;
-const MAX_OFFSET = 22;
+// The hidden layer the cursor uncovers.
+const HIDDEN = ".:-=+*#%@";
+const CURSOR_RADIUS = 120;
+const REVEAL_FADE = 0.9; // seconds for a revealed patch to fade back out
 
 type Puff = { x: number; y: number; r: number };
 type Cloud = { x: number; y: number; s: number; speed: number; puffs: Puff[] };
@@ -75,9 +77,10 @@ export default function AsciiClouds({ className }: { className?: string }) {
     }));
 
     let width = 0, height = 0, cols = 0, rows = 0, cellW = 7.5;
-    let ox = new Float32Array(0), oy = new Float32Array(0), vx = new Float32Array(0), vy = new Float32Array(0);
-    let energy = 0;
-    const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, active: 0 };
+    let reveal = new Float32Array(0);
+    let revealed = false;
+    const stamps: number[] = [];
+    const mouse = { x: -9999, y: -9999 };
     let raf = 0, last = 0, running = true;
     const start = performance.now();
 
@@ -95,7 +98,7 @@ export default function AsciiClouds({ className }: { className?: string }) {
       cols = Math.ceil(width / cellW) + 1;
       rows = Math.ceil(height / LINE) + 1;
       const n = cols * rows;
-      ox = new Float32Array(n); oy = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+      reveal = new Float32Array(n);
     };
 
     // Cloud density at a point, 0 = clear sky.
@@ -154,11 +157,28 @@ export default function AsciiClouds({ className }: { className?: string }) {
 
       const cx = width / 2, cy = height / 2;
       const rx = Math.min(width * 0.34, 430), ry = Math.min(height * 0.2, 175);
-      const R2 = CURSOR_RADIUS * CURSOR_RADIUS;
-      const pushing = mouse.active > 0 && !reduceMotion;
-      const moving = pushing || energy > 0.02;
-      const k = 38, damp = 7.5;
-      let e = 0;
+      // Uncover the hidden layer along the cursor's path.
+      if (stamps.length) {
+        for (let k = 0; k < stamps.length; k += 2) {
+          const sx = stamps[k], sy = stamps[k + 1];
+          const c0 = Math.max(0, Math.floor((sx - CURSOR_RADIUS) / cellW)), c1 = Math.min(cols - 1, Math.ceil((sx + CURSOR_RADIUS) / cellW));
+          const r0 = Math.max(0, Math.floor((sy - CURSOR_RADIUS) / LINE)), r1 = Math.min(rows - 1, Math.ceil((sy + CURSOR_RADIUS) / LINE));
+          for (let row = r0; row <= r1; row++) {
+            for (let col = c0; col <= c1; col++) {
+              const dx = col * cellW + cellW / 2 - sx, dy = row * LINE + LINE / 2 - sy;
+              const dist = Math.sqrt(dx * dx + dy * dy) / CURSOR_RADIUS;
+              if (dist >= 1) continue;
+              const i = row * cols + col;
+              const f = (1 - dist) ** 1.6;
+              if (f > reveal[i]) reveal[i] = f;
+            }
+          }
+        }
+        stamps.length = 0;
+        revealed = true;
+      }
+      const decay = Math.exp(-dt / REVEAL_FADE * 2.2);
+      let anyRevealed = false;
 
       for (let row = 0; row < rows; row++) {
         const y = row * LINE + LINE / 2;
@@ -166,49 +186,36 @@ export default function AsciiClouds({ className }: { className?: string }) {
           const i = row * cols + col;
           const x = col * cellW + cellW / 2;
 
-          // Springy displacement: the cursor shoves characters, they wobble back.
-          if (moving && dt > 0) {
-            if (pushing) {
-              const dx = x - mouse.x, dy = y - mouse.y;
-              const d2 = dx * dx + dy * dy;
-              if (d2 < R2) {
-                const dist = Math.sqrt(d2) || 1;
-                const f = (1 - dist / CURSOR_RADIUS) ** 2;
-                vx[i] += ((dx / dist) * 260 + mouse.vx * 0.35) * f * dt * 8;
-                vy[i] += ((dy / dist) * 260 + mouse.vy * 0.35) * f * dt * 8;
-              }
-            }
-            vx[i] += (-k * ox[i] - damp * vx[i]) * dt;
-            vy[i] += (-k * oy[i] - damp * vy[i]) * dt;
-            ox[i] = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, ox[i] + vx[i] * dt));
-            oy[i] = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, oy[i] + vy[i] * dt));
-            const ei = Math.abs(ox[i]) + Math.abs(oy[i]) + (Math.abs(vx[i]) + Math.abs(vy[i])) * 0.05;
-            if (ei > e) e = ei;
-          }
-
-          const d = density(x, y, t);
-          if (d <= 0.06) continue;
-
           // Fade (not erase) characters near the copy so the hero stays calm.
           const ex = (x - cx) / rx, ey = (y - cy) / ry;
           const fadeIn = Math.min(1, Math.max(0, (Math.sqrt(ex * ex + ey * ey) - 0.85) * 1.4));
-          if (fadeIn <= 0.02) continue;
 
-          const off = Math.abs(ox[i]) + Math.abs(oy[i]);
-          const v = Math.min(0.999, d);
-          // Disturbed characters thin out a step or two.
-          const idx = Math.max(1, Math.floor(v * (RAMP.length - 1)) + 1 - Math.min(3, Math.floor(off / 6)));
-          const ch = RAMP[Math.min(RAMP.length - 1, idx)];
-          const alpha = (0.14 + 0.62 * v * v) * fadeIn;
-          ctx.fillStyle = `rgba(12,12,12,${alpha.toFixed(2)})`;
-          ctx.fillText(ch, x + ox[i], y + oy[i]);
+          const d = fadeIn > 0.02 ? density(x, y, t) : 0;
+          if (d > 0.06) {
+            const v = Math.min(0.999, d);
+            const ch = RAMP[Math.min(RAMP.length - 1, Math.max(1, Math.floor(v * (RAMP.length - 1)) + 1))];
+            const alpha = (0.14 + 0.62 * v * v) * fadeIn;
+            ctx.fillStyle = `rgba(12,12,12,${alpha.toFixed(2)})`;
+            ctx.fillText(ch, x, y);
+          } else if (revealed && reveal[i] > 0.02) {
+            // The hidden text: a slowly shimmering field of characters.
+            const n = noise(col * 0.31, row * 0.47, t * 0.7);
+            const ch = HIDDEN[Math.floor(n * HIDDEN.length * 1.5) % HIDDEN.length];
+            const alpha = reveal[i] * 0.5 * (0.3 + 0.7 * fadeIn);
+            if (alpha > 0.015) {
+              ctx.fillStyle = `rgba(12,12,12,${alpha.toFixed(3)})`;
+              ctx.fillText(ch, x, y);
+            }
+          }
+
+          if (revealed && reveal[i] > 0) {
+            reveal[i] *= decay;
+            if (reveal[i] < 0.01) reveal[i] = 0;
+            else anyRevealed = true;
+          }
         }
       }
-
-      if (moving) energy = e;
-      mouse.active = Math.max(0, mouse.active - dt);
-      mouse.vx *= 0.85;
-      mouse.vy *= 0.85;
+      revealed = anyRevealed;
     };
 
     const loop = (now: number) => {
@@ -220,9 +227,13 @@ export default function AsciiClouds({ className }: { className?: string }) {
     const onMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left, y = e.clientY - rect.top;
-      if (mouse.x > -9000) { mouse.vx = (x - mouse.x) * 30; mouse.vy = (y - mouse.y) * 30; }
+      if (reduceMotion) return;
+      // Stamp points along the path so fast moves leave a continuous reveal.
+      if (mouse.x > -9000) {
+        const steps = Math.min(30, Math.ceil(Math.hypot(x - mouse.x, y - mouse.y) / 14));
+        for (let k = 1; k <= steps; k++) stamps.push(mouse.x + ((x - mouse.x) * k) / steps, mouse.y + ((y - mouse.y) * k) / steps);
+      } else stamps.push(x, y);
       mouse.x = x; mouse.y = y;
-      mouse.active = 0.12;
     };
     const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
 
