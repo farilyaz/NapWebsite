@@ -73,8 +73,15 @@
 }
 
 /* Same button as main, flipped to black with a little depth */
-.page .cta :global(a.nap-mac-download) {
-  display: inline-flex !important;
+.page .cta :global(a.nap-mac-download),
+.page .cta a.waitlist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #0a0a0a;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
   min-height: 52px;
   padding: 14px 24px;
   gap: 11px;
@@ -90,7 +97,8 @@
   transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.page .cta :global(a.nap-mac-download):hover {
+.page .cta :global(a.nap-mac-download):hover,
+.page .cta a.waitlist:hover {
   border-color: #000;
   background: linear-gradient(180deg, #333 0%, #000 100%);
   box-shadow:
@@ -106,10 +114,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page .cta :global(a.nap-mac-download) { transition: none; }
+  .page .cta :global(a.nap-mac-download), .page .cta a.waitlist { transition: none; }
 }
 
 :global(html):has(.page),
 :global(body):has(.page) {
   background: #fff;
+}
+
+/* Mac desktops get the download; phones, tablets and other systems get the waitlist. */
+.forMac { display: contents; }
+.forOthers { display: none; }
+:global(html[data-nap-platform="other"]) .forMac { display: none; }
+:global(html[data-nap-platform="other"]) .forOthers { display: contents; }
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .forMac { display: none; }
+  .forOthers { display: contents; }
 }

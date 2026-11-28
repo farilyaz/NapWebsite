@@ -1,5 +1,7 @@
 import type { Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import StructuredData from "./components/structured-data";
 import AsciiClouds from "./components/ascii-clouds";
 import NapDownloadCta from "./components/nap-download-cta";
@@ -28,7 +30,12 @@ export default function Home() {
         </div>
         <h1 id="nap-title"><strong>Your coding agents, all together.</strong> Nap brings Claude Code, Codex, and Cursor into one native Mac app.</h1>
         <div className={styles.cta}>
-          <NapDownloadCta location="hero" />
+          <span className={styles.forMac}><NapDownloadCta location="hero" /></span>
+          <span className={styles.forOthers}>
+            <Link className={styles.waitlist} href="/waitlist" prefetch={false}>
+              Join the Waitlist <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+          </span>
         </div>
       </section>
     </main>
