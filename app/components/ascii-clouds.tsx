@@ -181,7 +181,7 @@ export default function AsciiClouds({ className, theme = "light" }: { className?
       const hx = (x - cx) / r, hy = (y - cy) / r;
       const h = Math.sqrt(Math.max(0, 1 - hx * hx - hy * hy));
       const lambert = Math.max(0, hx * LIGHT[0] + hy * LIGHT[1] + h * LIGHT[2]);
-      const amount = theme === "dark" ? lambert ** 2 * 0.55 : (1 - lambert) ** 2 * 0.6;
+      const amount = theme === "dark" ? lambert ** 3 * 0.5 : (1 - lambert) ** 2 * 0.6;
       if (amount < 0.2) return;
       const n = noise(x / 9, y / 9, t * 0.3);
       gCh = INSIDE[Math.min(INSIDE.length - 1, Math.max(0, Math.floor(amount * INSIDE.length + (n - 0.5))))];
