@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <main className={`contrast-page ${styles.page} ${mono.variable}`}>
       <StructuredData data={homeSchema()} />
-      <AsciiClouds className={styles.clouds} />
+      <AsciiClouds className={styles.clouds} theme="dark" />
       <section className={styles.hero} aria-labelledby="nap-title">
         <div className={styles.onboard}>
           <span>Onboard Your Agents</span>

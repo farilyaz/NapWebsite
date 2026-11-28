@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#000000" };
 export default function WaitlistPage() {
   return (
     <main className={`contrast-page ${styles.page} ${mono.variable} nap-waitlist-page`}>
-      <AsciiClouds className={styles.clouds} />
+      <AsciiClouds className={styles.clouds} theme="dark" />
       <div className="nap-waitlist-card">
         <Link href="/" className="nap-waitlist-home" aria-label="Nap home">
           <img src="/nap-ghost-mark.png" width={40} height={40} alt="" />
