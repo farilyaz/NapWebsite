@@ -57,4 +57,6 @@ await writeFile(resolve(root, "app/apple-icon.png"), await render(180, { padding
 for (const s of [192, 256, 512]) {
   await writeFile(resolve(root, `public/nap-ghost-icon-${s}.png`), await render(s, { padding: 0.12, background: white }));
 }
+// Transparent mark for use on dark pages.
+await writeFile(resolve(root, "public/nap-ghost-mark.png"), await render(96, { padding: 0, background: clear }));
 console.log("icons written");

@@ -12,7 +12,7 @@ import styles from "./home-white.module.css";
 const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
 
 export const metadata = pageMetadata(pages.home);
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function Home() {
   return (
