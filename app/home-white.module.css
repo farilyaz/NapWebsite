@@ -17,6 +17,14 @@
 }
 
 /* Same as main's hero: 26px Geist, muted line with a bold lead */
+/* Same pill as main's hero, adapted for white */
+.onboard { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 24px; padding: 6px 12px; border: 1px solid #e4e4e4; border-radius: 999px; background: transparent; }
+.onboard > span { font-size: 10px; line-height: 16px; font-weight: 450; color: var(--nap-muted); white-space: nowrap; }
+.onboard ul { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.onboard li { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
+.onboard img { display: block; object-fit: contain; width: 16px; height: 16px; }
+.cursorLogo { filter: brightness(0); }
+
 .hero h1 {
   margin: 0;
   color: var(--nap-muted);
@@ -37,6 +45,10 @@
 @media (max-width: 1000px) {
   .hero { width: min(620px, 88%); }
   .hero h1 { font-size: 24px; }
+}
+
+@media (max-width: 700px) {
+  .onboard { margin-bottom: 20px; }
 }
 
 .cta {

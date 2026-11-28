@@ -13,6 +13,14 @@ export default function Home() {
     <main className={`contrast-page ${styles.page}`}>
       <StructuredData data={homeSchema()} />
       <section className={styles.hero} aria-labelledby="nap-title">
+        <div className={styles.onboard}>
+          <span>Onboard Your Agents</span>
+          <ul aria-label="Supported agents">
+            <li><img src="/codex-logo-3366e2d2.webp" alt="Codex" width={16} height={16} /></li>
+            <li><img src="/claude-code-logo-5a6c64a5.webp" alt="Claude Code" width={16} height={16} /></li>
+            <li><img className={styles.cursorLogo} src="/cursor-logo-8bc30dd7.webp" alt="Cursor" width={16} height={16} /></li>
+          </ul>
+        </div>
         <h1 id="nap-title"><strong>Your coding agents, all together.</strong> Nap brings Claude Code, Codex, and Cursor into one native Mac app.</h1>
         <div className={styles.cta}>
           <NapDownloadCta location="hero" />
