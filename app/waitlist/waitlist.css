@@ -6,10 +6,11 @@
 .nap-waitlist-intro p { margin: 10px 0 0; color: var(--nap-muted); font-size: 14px; line-height: 1.6; }
 .nap-waitlist-field + .nap-waitlist-field { margin-top: 16px; }
 .nap-waitlist-field label { display: block; margin-bottom: 7px; color: var(--nap-muted); font-size: 13px; }
-.nap-waitlist-field input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #e2e2e2; border-radius: 12px; background: rgba(255, 255, 255, 0.92); color: var(--nap-foreground); font: inherit; font-size: 16px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.nap-waitlist-field input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid #e2e2e2; border-radius: 12px; background: rgba(255, 255, 255, 0.92); color: var(--nap-foreground); font: inherit; font-size: 16px; outline: none; box-shadow: none; }
 .nap-waitlist-field input::placeholder { color: #b4b4b4; }
-.nap-waitlist-field input:focus { border-color: #0a0a0a; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06); }
-.nap-waitlist-form-wrap button { width: 100%; min-height: 50px; margin-top: 22px; padding: 12px 16px; border: 1px solid #0a0a0a; border-radius: 14px; background: linear-gradient(180deg, #2a2a2a 0%, #0a0a0a 100%); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 1px 2px rgba(0,0,0,.2), 0 10px 28px -8px rgba(0,0,0,.45); transition: background .2s ease, box-shadow .2s ease; }
+/* No focus ring on fields or the button. */
+.contrast-page.nap-waitlist-page :is(input, button, textarea, select):is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+.nap-waitlist-form-wrap button { width: 100%; min-height: 50px; margin-top: 22px; padding: 12px 16px; border: 1px solid #0a0a0a; border-radius: 14px; background: linear-gradient(180deg, #2a2a2a 0%, #0a0a0a 100%); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: none; transition: background .2s ease; }
 .nap-waitlist-form-wrap button:hover { background: linear-gradient(180deg, #333 0%, #000 100%); }
 .nap-waitlist-form-wrap button:disabled { opacity: .65; cursor: wait; }
 .nap-waitlist-status { margin: 12px 0 0; color: #c2362c; font-size: 13px; }
