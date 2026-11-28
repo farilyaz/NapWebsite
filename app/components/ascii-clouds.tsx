@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// Soft shading inside a cloud, light → dense.
-const INSIDE = " .·:;";
+// Sparse → dense. Most of a cloud lives in the light half of this ramp.
+const RAMP = " .:-=+*#%@";
 const FONT_SIZE = 10;
 const LINE = 12;
 // The hidden layer the cursor uncovers.
@@ -38,22 +38,19 @@ function makeNoise(seed: number) {
   };
 }
 
-// A cumulus is a stack of round lobes on a flat base, listed back to front:
-// a big crown behind, two shoulders, small outer lobes and a low middle lobe in front.
-// Units are fractions of the cloud's size; y is up-negative from the base.
-function cumulus(rand: () => number): Puff[] {
-  const flip = rand() < 0.5 ? -1 : 1;
-  const j = (v: number, a: number) => v + (rand() - 0.5) * a;
-  const parts: [number, number, number][] = [
-    [0.1, -0.36, 0.25], [-0.26, -0.22, 0.2], [0.4, -0.18, 0.18],
-    [-0.52, -0.1, 0.12], [0.64, -0.08, 0.1], [-0.05, -0.12, 0.16],
-  ];
-  return parts.map(([x, y, r]) => ({ x: j(x, 0.07) * flip, y: j(y, 0.04), r: j(r, 0.04) }));
+// A cumulus: a dome of puffs, biggest in the middle, sitting on a flat base.
+function cumulus(rand: () => number, n: number): Puff[] {
+  return Array.from({ length: n }, (_, i) => {
+    const u = n === 1 ? 0 : i / (n - 1) - 0.5;
+    const r = (0.3 + rand() * 0.3) * (1 - Math.abs(u) * 0.9);
+    return { x: u * 1.35 + (rand() - 0.5) * 0.14, y: -r * (0.45 + rand() * 0.6), r };
+  });
 }
 
-const LIGHT = (() => { const l = [-0.45, -0.72, 0.53]; const m = Math.hypot(...l); return l.map((v) => v / m); })();
+// Glyph colour as "r,g,b"; white clouds on a black page.
+const INK = "245,245,245";
 
-export default function AsciiClouds({ className, theme = "light" }: { className?: string; theme?: "light" | "dark" }) {
+export default function AsciiClouds({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -62,22 +59,25 @@ export default function AsciiClouds({ className, theme = "light" }: { className?
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const ink = theme === "dark" ? "245,245,245" : "12,12,12";
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const noise = makeNoise(29);
     let seed = 17;
     const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-    // x, y (base line) are fractions of the viewport; s is the cloud's width-ish scale.
+    // Positions are fractions of the viewport; s scales with the viewport.
     const clouds: Cloud[] = [
-      { x: 0.15, y: 0.31, s: 0.25, speed: 5, puffs: cumulus(rand) },
-      { x: 0.83, y: 0.28, s: 0.29, speed: 4, puffs: cumulus(rand) },
-      { x: 0.5, y: 0.13, s: 0.1, speed: 6.5, puffs: cumulus(rand) },
-      { x: 0.93, y: 0.66, s: 0.13, speed: 5.5, puffs: cumulus(rand) },
-      { x: 0.06, y: 0.72, s: 0.1, speed: 6, puffs: cumulus(rand) },
+      { x: 0.15, y: 0.3, s: 0.2, speed: 5, puffs: cumulus(rand, 7) },
+      { x: 0.8, y: 0.26, s: 0.23, speed: 4, puffs: cumulus(rand, 8) },
+      { x: 0.47, y: 0.12, s: 0.09, speed: 6.5, puffs: cumulus(rand, 5) },
+      { x: 0.93, y: 0.64, s: 0.11, speed: 5.5, puffs: cumulus(rand, 5) },
+      { x: 0.05, y: 0.7, s: 0.085, speed: 6, puffs: cumulus(rand, 4) },
     ];
-    // The cloud bank: a row of domes rising from below the bottom edge.
-    const bank: Puff[] = Array.from({ length: 26 }, (_, i) => ({ x: i / 26 + (rand() - 0.5) * 0.015, y: 0.01 + rand() * 0.05, r: 0.05 + rand() * 0.05 }));
+    // The cloud bank along the bottom edge, made of overlapping round tops.
+    const bank: Puff[] = Array.from({ length: 16 }, (_, i) => ({
+      x: i / 16 + (rand() - 0.5) * 0.03,
+      y: 0,
+      r: 0.1 + rand() * 0.11,
+    }));
 
     let width = 0, height = 0, cols = 0, rows = 0, cellW = 7.5;
     let reveal = new Float32Array(0);
@@ -104,88 +104,54 @@ export default function AsciiClouds({ className, theme = "light" }: { className?
       reveal = new Float32Array(n);
     };
 
-    // Which lobe (if any) covers a point. Returns an id (cloud * 64 + lobe, or
-    // 10000 + bank lobe) and leaves that lobe's centre/radius in lx/ly/lr.
-    let lx = 0, ly = 0, lr = 1;
-    const lobeAt = (x: number, y: number, t: number) => {
-      const unit = width < height ? width * 1.6 : Math.min(width, height * 1.5, 1300);
-      let id = -1;
-      for (let ci = 0; ci < clouds.length; ci++) {
-        const c = clouds[ci];
+    // Cloud density at a point, 0 = clear sky.
+    const density = (x: number, y: number, t: number) => {
+      // Portrait screens get relatively bigger clouds so they still read as clouds.
+      const unit = width < height ? width * 1.6 : Math.min(width, height * 1.5);
+      let d = 0;
+
+      for (const c of clouds) {
         const s = c.s * unit;
         const period = width + s * 3;
         const bx = ((((c.x * width + t * c.speed) + s * 1.5) % period) + period) % period - s * 1.5;
-        const by = c.y * height;
-        if (y > by || y < by - s * 0.7 || x < bx - s * 0.8 || x > bx + s * 0.8) continue;
-        for (let pi = 0; pi < c.puffs.length; pi++) {
-          const p = c.puffs[pi];
-          const cx = bx + p.x * s, cy = by + p.y * s, r = p.r * s;
-          const dx = x - cx, dy = y - cy;
-          if (dx * dx + dy * dy < r * r) { id = ci * 64 + pi; lx = cx; ly = cy; lr = r; }
+        const by = c.y * height + s * 0.35;
+        if (y > by + s * 0.1 || y < by - s * 1.2 || x < bx - s * 1.1 || x > bx + s * 1.1) continue;
+        let f = 0;
+        for (const p of c.puffs) {
+          const dx = (x - (bx + p.x * s)) / (p.r * s);
+          const dy = (y - (by + p.y * s)) / (p.r * s);
+          const q = 1 - (dx * dx + dy * dy);
+          if (q > 0) f += q * q;
         }
+        const under = (y - (by - s * 0.06)) / (s * 0.16);
+        if (under > 0) f *= Math.max(0, 1 - under);
+        const lit = 0.45 + 0.55 * Math.min(1, Math.max(0, (y - (by - s * 0.9)) / (s * 0.9)));
+        d = Math.max(d, f * lit);
       }
-      if (id >= 0) return id;
-      const bankUnit = width < height ? width * 1.5 : Math.min(width, height * 1.6, 1500);
-      if (y > height - bankUnit * 0.12) {
-        const period = width * 1.2;
-        for (let pi = 0; pi < bank.length; pi++) {
-          const p = bank[pi];
-          const cx = ((((p.x * period + t * 3) % period) + period) % period) - width * 0.1;
-          const cy = height + p.y * bankUnit, r = p.r * bankUnit;
-          const dx = x - cx, dy = y - cy;
-          if (dx * dx + dy * dy < r * r) { id = 10000 + pi; lx = cx; ly = cy; lr = r; }
+
+      // Bottom bank.
+      const bankY = height * 1.02;
+      const bankUnit = Math.max(Math.min(height, width * 0.7), height * 0.42) * 0.95;
+      if (y > bankY - bankUnit * 0.4) {
+        const period = width * 1.25;
+        let f = 0;
+        for (const p of bank) {
+          const px = ((((p.x * period + t * 3) % period) + period) % period) - width * 0.125;
+          const r = p.r * bankUnit;
+          const dx = (x - px) / (r * 1.25), dy = (y - bankY) / r;
+          const q = 1 - (dx * dx + dy * dy);
+          if (q > 0) f += q * q;
         }
-      }
-      return id;
-    };
-
-    // Picks the glyph for a cell and sets gCh / gA (gA = 0 means draw nothing).
-    let gCh = "", gA = 0;
-    const group = (id: number) => (id >= 10000 ? -2 : Math.floor(id / 64));
-    // A neighbour counts as an edge if it's outside the cloud (silhouette) or
-    // in a lobe of the same cloud that sits behind this one (inner scallop).
-    const edgeKind = (id: number, other: number) => {
-      if (other < 0) return 2;
-      if (other < id && group(other) === group(id)) return 1;
-      return 0;
-    };
-    const glyph = (x: number, y: number, t: number) => {
-      gA = 0;
-      const id = lobeAt(x, y, t);
-      if (id < 0) return;
-      const cx = lx, cy = ly, r = lr;
-      const up = edgeKind(id, lobeAt(x, y - LINE, t));
-      const down = edgeKind(id, lobeAt(x, y + LINE, t));
-      const left = edgeKind(id, lobeAt(x - cellW, y, t));
-      const right = edgeKind(id, lobeAt(x + cellW, y, t));
-      const strength = Math.max(up, down, left, right);
-
-      if (strength > 0) {
-        // Inner scallops only along the upper half of a lobe.
-        if (strength === 1 && y > cy + r * 0.2) return;
-        // Rounded corners like classic ASCII clouds: .--.  (    )  (___)
-        if (up && left) gCh = up === 2 && left === 2 ? "." : "(";
-        else if (up && right) gCh = up === 2 && right === 2 ? "." : ")";
-        else if (down && left) gCh = "(";
-        else if (down && right) gCh = ")";
-        else if (left && right) gCh = "|";
-        else if (left) gCh = "(";
-        else if (right) gCh = ")";
-        else if (up) gCh = "-";
-        else gCh = "_";
-        gA = strength === 2 ? (theme === "dark" ? 0.88 : 0.75) : 0.4;
-        return;
+        const lit = 0.4 + 0.6 * Math.min(1, Math.max(0, (y - (bankY - bankUnit * 0.3)) / (bankUnit * 0.3)));
+        d = Math.max(d, f * lit);
       }
 
-      // Inside: light from the top-left, so shadow gathers bottom-right.
-      const hx = (x - cx) / r, hy = (y - cy) / r;
-      const h = Math.sqrt(Math.max(0, 1 - hx * hx - hy * hy));
-      const lambert = Math.max(0, hx * LIGHT[0] + hy * LIGHT[1] + h * LIGHT[2]);
-      const amount = theme === "dark" ? lambert ** 3 * 0.5 : (1 - lambert) ** 2 * 0.6;
-      if (amount < 0.2) return;
-      const n = noise(x / 9, y / 9, t * 0.3);
-      gCh = INSIDE[Math.min(INSIDE.length - 1, Math.max(0, Math.floor(amount * INSIDE.length + (n - 0.5))))];
-      if (gCh !== " ") gA = 0.16 + amount * 0.45;
+      // Soft tone curve so dense cores stay rare.
+      d = 1 - Math.exp(-1.5 * d);
+      if (d < 0.04) return 0;
+      // Fluffy, slowly churning edges.
+      d += (noise(x / 30, y / 22, t * 0.12) - 0.5) * 0.5 * Math.min(1, 4 * d * (1 - d) + 0.15);
+      return d;
     };
 
     const draw = (now: number, dt: number) => {
@@ -227,17 +193,20 @@ export default function AsciiClouds({ className, theme = "light" }: { className?
           const ex = (x - cx) / rx, ey = (y - cy) / ry;
           const fadeIn = Math.min(1, Math.max(0, (Math.sqrt(ex * ex + ey * ey) - 0.85) * 1.4));
 
-          if (fadeIn > 0.02) glyph(x, y, t); else gA = 0;
-          if (gA > 0) {
-            ctx.fillStyle = `rgba(${ink},${(gA * fadeIn).toFixed(2)})`;
-            ctx.fillText(gCh, x, y);
+          const d = fadeIn > 0.02 ? density(x, y, t) : 0;
+          if (d > 0.06) {
+            const v = Math.min(0.999, d);
+            const ch = RAMP[Math.min(RAMP.length - 1, Math.max(1, Math.floor(v * (RAMP.length - 1)) + 1))];
+            const alpha = (0.14 + 0.62 * v * v) * fadeIn;
+            ctx.fillStyle = `rgba(${INK},${alpha.toFixed(2)})`;
+            ctx.fillText(ch, x, y);
           } else if (revealed && reveal[i] > 0.02) {
             // The hidden text: a slowly shimmering field of characters.
             const n = noise(col * 0.31, row * 0.47, t * 0.7);
             const ch = HIDDEN[Math.floor(n * HIDDEN.length * 1.5) % HIDDEN.length];
             const alpha = reveal[i] * 0.5 * (0.3 + 0.7 * fadeIn);
             if (alpha > 0.015) {
-              ctx.fillStyle = `rgba(${ink},${alpha.toFixed(3)})`;
+              ctx.fillStyle = `rgba(${INK},${alpha.toFixed(3)})`;
               ctx.fillText(ch, x, y);
             }
           }
@@ -295,7 +264,7 @@ export default function AsciiClouds({ className, theme = "light" }: { className?
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [theme]);
+  }, []);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 }
