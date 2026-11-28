@@ -72,7 +72,7 @@
   margin-top: 25px;
 }
 
-/* Same button as main, flipped to black with a little depth */
+/* Same button as main, flipped to black, flat (no shadow) */
 .page .cta :global(a.nap-mac-download),
 .page .cta a.waitlist {
   display: inline-flex;
@@ -90,21 +90,15 @@
   background: linear-gradient(180deg, #2a2a2a 0%, #0a0a0a 100%);
   color: #fff;
   font-size: 15px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 2px rgba(0, 0, 0, 0.2),
-    0 10px 28px -8px rgba(0, 0, 0, 0.45);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: none;
+  transition: background 0.2s ease;
 }
 
 .page .cta :global(a.nap-mac-download):hover,
 .page .cta a.waitlist:hover {
   border-color: #000;
   background: linear-gradient(180deg, #333 0%, #000 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    0 18px 38px -10px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 }
 
 .page .cta :global(a.nap-mac-download) img {
