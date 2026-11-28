@@ -1,5 +1,6 @@
 import type { Viewport } from "next";
 import StructuredData from "./components/structured-data";
+import AsciiClouds from "./components/ascii-clouds";
 import NapDownloadCta from "./components/nap-download-cta";
 import { pages, pageMetadata, homeSchema } from "./lib/seo";
 import "./contrast.css";
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <main className={`contrast-page ${styles.page}`}>
       <StructuredData data={homeSchema()} />
+      <AsciiClouds className={styles.clouds} />
       <section className={styles.hero} aria-labelledby="nap-title">
         <div className={styles.onboard}>
           <span>Onboard Your Agents</span>
