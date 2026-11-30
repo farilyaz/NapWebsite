@@ -12,7 +12,11 @@ const CURSOR_RADIUS = 120;
 const REVEAL_FADE = 0.9; // seconds for a revealed patch to fade back out
 
 type Puff = { x: number; y: number; r: number };
-type Cloud = { x: number; y: number; s: number; speed: number; puffs: Puff[] };
+// A lane is a looping conveyor of evenly spaced clouds. `visible` clouds fit
+// across the screen and the loop holds `count`, so whenever one slides off
+// one edge another is sliding in at the other: coverage stays constant.
+type Lane = { y: number; s: number; speed: number; visible: number; count: number; phase: number; puffs: [number, number] };
+type Placed = { bx: number; by: number; s: number; puffs: Puff[] };
 
 function makeNoise(seed: number) {
   const perm = new Uint8Array(512);
@@ -63,14 +67,52 @@ export default function AsciiClouds({ className, ink = "255,255,255", strength =
     let seed = 17;
     const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-    // Positions are fractions of the viewport; s scales with the viewport.
-    const clouds: Cloud[] = [
-      { x: 0.15, y: 0.3, s: 0.2, speed: 5, puffs: cumulus(rand, 7) },
-      { x: 0.8, y: 0.26, s: 0.23, speed: 4, puffs: cumulus(rand, 8) },
-      { x: 0.47, y: 0.12, s: 0.09, speed: 6.5, puffs: cumulus(rand, 5) },
-      { x: 0.93, y: 0.64, s: 0.11, speed: 5.5, puffs: cumulus(rand, 5) },
-      { x: 0.05, y: 0.7, s: 0.085, speed: 6, puffs: cumulus(rand, 4) },
+    // y is a fraction of the height; s scales with the viewport; speed is px/s.
+    const lanes: Lane[] = [
+      { y: 0.22, s: 0.17, speed: 7, visible: 2, count: 3, phase: 0.08, puffs: [7, 8] },
+      { y: 0.09, s: 0.085, speed: 10, visible: 3, count: 4, phase: 0.31, puffs: [4, 5] },
+      { y: 0.69, s: 0.11, speed: 5.5, visible: 2, count: 3, phase: 0.62, puffs: [4, 6] },
     ];
+    // Tall (phone) screens have open sky below the copy: one more lane there.
+    const portraitLanes: Lane[] = [
+      { y: 0.83, s: 0.17, speed: 6.5, visible: 1, count: 3, phase: 0.45, puffs: [6, 7] },
+    ];
+    // Every pass around the loop brings a freshly shaped cloud.
+    const shapes = new Map<string, { puffs: Puff[]; scale: number; dy: number }>();
+    const shapeFor = (lane: number, slot: number, pass: number) => {
+      const key = `${lane}:${slot}:${pass}`;
+      let shape = shapes.get(key);
+      if (!shape) {
+        let h = (lane * 73856093) ^ (slot * 19349663) ^ (pass * 83492791);
+        const r = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+        const [lo, hi] = [...lanes, ...portraitLanes][lane].puffs;
+        shape = { puffs: cumulus(r, lo + Math.floor(r() * (hi - lo + 1))), scale: 0.95 + r() * 0.1, dy: (r() - 0.5) * 0.05 };
+        shapes.set(key, shape);
+        if (shapes.size > 64) shapes.delete(shapes.keys().next().value!);
+      }
+      return shape;
+    };
+    let placed: Placed[] = [];
+    const layout = (t: number) => {
+      const unit = width < height ? width * 1.6 : Math.min(width, height * 1.5);
+      placed = [];
+      const active = height > width * 1.3 ? [...lanes, ...portraitLanes] : lanes;
+      active.forEach((lane, li) => {
+        // Narrow screens fit fewer clouds across, so each still reads as a cloud.
+        const visible = Math.max(1, Math.round(lane.visible * Math.min(1, width / 500)));
+        const spacing = width / visible;
+        const loop = spacing * lane.count;
+        const margin = (loop - width) / 2;
+        for (let slot = 0; slot < lane.count; slot++) {
+          const travelled = (slot / lane.count + lane.phase) * loop + t * lane.speed;
+          const pass = Math.floor(travelled / loop);
+          const shape = shapeFor(li, slot, pass);
+          const s = lane.s * unit * shape.scale;
+          placed.push({ bx: travelled - pass * loop - margin, by: (lane.y + shape.dy) * height + s * 0.35, s, puffs: shape.puffs });
+        }
+      });
+    };
+
     // The cloud bank along the bottom edge, made of overlapping round tops.
     const bank: Puff[] = Array.from({ length: 16 }, (_, i) => ({
       x: i / 16 + (rand() - 0.5) * 0.03,
@@ -105,21 +147,12 @@ export default function AsciiClouds({ className, ink = "255,255,255", strength =
 
     // Cloud density at a point, 0 = clear sky.
     const density = (x: number, y: number, t: number) => {
-      // Portrait screens get relatively bigger clouds so they still read as clouds.
-      const unit = width < height ? width * 1.6 : Math.min(width, height * 1.5);
       let d = 0;
 
-      for (let k = 0; k < clouds.length; k++) {
-        const c = clouds[k];
-        const s = c.s * unit;
-        // Each cloud sways slowly around its home spot instead of crossing and
-        // wrapping the screen, so the sky stays evenly covered at all times.
-        const sway = width * 0.05;
-        const bx = c.x * width + Math.sin((t * c.speed) / sway + k * 1.7) * sway;
-        const by = c.y * height + s * 0.35;
+      for (const { bx, by, s, puffs } of placed) {
         if (y > by + s * 0.1 || y < by - s * 1.2 || x < bx - s * 1.1 || x > bx + s * 1.1) continue;
         let f = 0;
-        for (const p of c.puffs) {
+        for (const p of puffs) {
           const dx = (x - (bx + p.x * s)) / (p.r * s);
           const dy = (y - (by + p.y * s)) / (p.r * s);
           const q = 1 - (dx * dx + dy * dy);
@@ -159,6 +192,7 @@ export default function AsciiClouds({ className, ink = "255,255,255", strength =
     const draw = (now: number, dt: number) => {
       const t = reduceMotion ? 0 : (now - start) / 1000;
       ctx.clearRect(0, 0, width, height);
+      layout(t);
 
       const cx = width / 2, cy = height / 2;
       const rx = Math.min(width * 0.34, 430), ry = Math.min(height * 0.2, 175);
