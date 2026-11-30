@@ -1,9 +1,9 @@
 /* Light blue sky: deeper at the top, paler toward the horizon, with a soft
    bright haze behind the copy for depth. Clouds and type are white on it. */
 .page {
-  --nap-background: #4f95e0;
+  --nap-background: #3c82d4;
   --nap-foreground: #ffffff;
-  --nap-muted: rgba(255, 255, 255, 0.84);
+  --nap-muted: rgba(205, 216, 230, 0.78);
   --nap-ink: #0d2b4d;
   display: flex;
   flex: 1;
@@ -12,8 +12,8 @@
   justify-content: center;
   background:
     radial-gradient(80% 45% at 50% 100%, rgba(255, 255, 255, 0.35), transparent 75%),
-    radial-gradient(90% 55% at 50% 0%, rgba(25, 90, 185, 0.4), transparent 70%),
-    linear-gradient(180deg, #2a74cc 0%, #4f95e0 50%, #86bdef 100%);
+    radial-gradient(90% 55% at 50% 0%, rgba(15, 70, 160, 0.45), transparent 70%),
+    linear-gradient(180deg, #1c5fb8 0%, #3c82d4 50%, #74aee8 100%);
   color: var(--nap-foreground);
 }
 
@@ -37,7 +37,7 @@
 
 /* Same as main's hero: 26px Geist, muted line with a bold lead */
 /* Same pill as main's hero, adapted for white */
-.onboard { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 24px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; background: rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.onboard { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 24px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; background: none; }
 .onboard > span { font-size: 10px; line-height: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.92); white-space: nowrap; }
 .onboard ul { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .onboard li { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
@@ -119,7 +119,7 @@
 
 :global(html):has(.page),
 :global(body):has(.page) {
-  background: #4f95e0;
+  background: #3c82d4;
 }
 
 /* Mac desktops get the download; phones, tablets and other systems get the waitlist. */
