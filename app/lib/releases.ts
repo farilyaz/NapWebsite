@@ -1,3 +1,3 @@
-// Production macOS installer in the versioned R2 release directory.
-export const macDownloadUrl = "https://pub-ab845f53d3fe41cca7cc63eb753149cd.r2.dev/releases/v0.0.6/Nap-0.0.6-arm64.dmg";
+// Versioned production installer on the Cloudflare R2 download domain.
+export const macDownloadUrl = "https://downloads.nap.cx/updates/Nap-0.0.7-arm64.dmg";
 export const macReleasesUrl = "https://github.com/farzeenilyaszargar/NotNap/releases/latest";
