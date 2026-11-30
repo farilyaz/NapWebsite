@@ -12,6 +12,6 @@ test("product downloads use the R2 release, not the signing-test candidate", () 
   new Function("exports", code)(exports);
   const url = new URL(exports.macDownloadUrl);
   assert.equal(url.origin, "https://pub-ab845f53d3fe41cca7cc63eb753149cd.r2.dev");
-  assert.equal(url.pathname, "/releases/v0.0.5/Nap-0.0.5-arm64.dmg");
+  assert.equal(url.pathname, "/releases/v0.0.6/Nap-0.0.6-arm64.dmg");
   assert(!url.pathname.includes("signing-test"));
 });
