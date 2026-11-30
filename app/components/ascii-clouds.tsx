@@ -109,10 +109,13 @@ export default function AsciiClouds({ className, ink = "255,255,255", strength =
       const unit = width < height ? width * 1.6 : Math.min(width, height * 1.5);
       let d = 0;
 
-      for (const c of clouds) {
+      for (let k = 0; k < clouds.length; k++) {
+        const c = clouds[k];
         const s = c.s * unit;
-        const period = width + s * 3;
-        const bx = ((((c.x * width + t * c.speed) + s * 1.5) % period) + period) % period - s * 1.5;
+        // Each cloud sways slowly around its home spot instead of crossing and
+        // wrapping the screen, so the sky stays evenly covered at all times.
+        const sway = width * 0.05;
+        const bx = c.x * width + Math.sin((t * c.speed) / sway + k * 1.7) * sway;
         const by = c.y * height + s * 0.35;
         if (y > by + s * 0.1 || y < by - s * 1.2 || x < bx - s * 1.1 || x > bx + s * 1.1) continue;
         let f = 0;
