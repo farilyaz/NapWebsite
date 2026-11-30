@@ -37,7 +37,7 @@
 
 /* Same as main's hero: 26px Geist, muted line with a bold lead */
 /* Same pill as main's hero, adapted for white */
-.onboard { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 24px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; background: none; }
+.onboard { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; margin: 0 0 24px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; background: rgba(12, 52, 115, 0.22); }
 .onboard > span { font-size: 10px; line-height: 16px; font-weight: 500; color: rgba(255, 255, 255, 0.92); white-space: nowrap; }
 .onboard ul { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .onboard li { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
@@ -89,9 +89,9 @@
   text-decoration: none;
   white-space: nowrap;
   min-height: 52px;
-  padding: 14px 24px;
+  padding: 14px 28px;
   gap: 11px;
-  border-radius: 14px;
+  border-radius: 999px;
   border-color: #fff;
   background: #fff;
   color: var(--nap-ink);

@@ -10,7 +10,7 @@
 .nap-waitlist-field input::placeholder { color: #8ea3b8; }
 /* No focus ring on fields or the button. */
 .nap-waitlist-page :is(input, button, textarea, select):is(:focus, :focus-visible) { outline: none; box-shadow: none; }
-.nap-waitlist-form-wrap button { width: 100%; min-height: 50px; margin-top: 22px; padding: 12px 16px; border: 1px solid #fff; border-radius: 14px; background: #fff; color: var(--nap-ink); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: none; transition: background .2s ease; }
+.nap-waitlist-form-wrap button { width: 100%; min-height: 50px; margin-top: 22px; padding: 12px 16px; border: 1px solid #fff; border-radius: 999px; background: #fff; color: var(--nap-ink); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: none; transition: background .2s ease; }
 .nap-waitlist-form-wrap button:hover { background: #eaf4fe; border-color: #eaf4fe; }
 .nap-waitlist-form-wrap button:disabled { opacity: .65; cursor: wait; }
 .nap-waitlist-status { margin: 12px 0 0; color: #fff; font-weight: 500; font-size: 13px; }
