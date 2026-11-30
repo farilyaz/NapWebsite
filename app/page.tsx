@@ -26,7 +26,7 @@ export default function Home() {
             <li><img className={styles.cursorLogo} src="/cursor-logo-8bc30dd7.webp" alt="Cursor" width={16} height={16} /></li>
           </ul>
         </div>
-        <h1 id="nap-title"><strong>Finally, an app that supports your nap schedule.</strong> Your agents work while you don’t.</h1>
+        <h1 id="nap-title"><strong>An app that supports your nap schedule.</strong> Your agents work while you don’t.</h1>
         <div className={styles.cta}>
           <span className={styles.forMac}><NapDownloadCta location="hero" /></span>
           <span className={styles.forOthers}>
