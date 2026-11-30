@@ -47,7 +47,9 @@ function cumulus(rand: () => number, n: number): Puff[] {
   });
 }
 
-export default function AsciiClouds({ className }: { className?: string }) {
+// `ink` is the characters' RGB and `strength` scales their opacity: white
+// characters need more weight than black ones to read on the blue sky.
+export default function AsciiClouds({ className, ink = "255,255,255", strength = 1.6 }: { className?: string; ink?: string; strength?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -194,16 +196,16 @@ export default function AsciiClouds({ className }: { className?: string }) {
           if (d > 0.06) {
             const v = Math.min(0.999, d);
             const ch = RAMP[Math.min(RAMP.length - 1, Math.max(1, Math.floor(v * (RAMP.length - 1)) + 1))];
-            const alpha = (0.14 + 0.62 * v * v) * fadeIn;
-            ctx.fillStyle = `rgba(12,12,12,${alpha.toFixed(2)})`;
+            const alpha = Math.min(1, (0.14 + 0.62 * v * v) * strength) * fadeIn;
+            ctx.fillStyle = `rgba(${ink},${alpha.toFixed(2)})`;
             ctx.fillText(ch, x, y);
           } else if (revealed && reveal[i] > 0.02) {
             // The hidden text: a slowly shimmering field of characters.
             const n = noise(col * 0.31, row * 0.47, t * 0.7);
             const ch = HIDDEN[Math.floor(n * HIDDEN.length * 1.5) % HIDDEN.length];
-            const alpha = reveal[i] * 0.5 * (0.3 + 0.7 * fadeIn);
+            const alpha = Math.min(1, reveal[i] * 0.5 * strength) * (0.3 + 0.7 * fadeIn);
             if (alpha > 0.015) {
-              ctx.fillStyle = `rgba(12,12,12,${alpha.toFixed(3)})`;
+              ctx.fillStyle = `rgba(${ink},${alpha.toFixed(3)})`;
               ctx.fillText(ch, x, y);
             }
           }
@@ -261,7 +263,7 @@ export default function AsciiClouds({ className }: { className?: string }) {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [ink, strength]);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 }
