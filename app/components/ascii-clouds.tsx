@@ -49,7 +49,7 @@ function cumulus(rand: () => number, n: number): Puff[] {
 
 // `ink` is the characters' RGB and `strength` scales their opacity: white
 // characters need more weight than black ones to read on the blue sky.
-export default function AsciiClouds({ className, ink = "255,255,255", strength = 1.6 }: { className?: string; ink?: string; strength?: number }) {
+export default function AsciiClouds({ className, ink = "255,255,255", strength = 1.9 }: { className?: string; ink?: string; strength?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#66a8e8",
-    theme_color: "#3f8ad8",
+    background_color: "#4f95e0",
+    theme_color: "#2a74cc",
     icons: [
       { src: images["nap-ghost-icon-192.png"].src, sizes: "192x192", type: "image/png", purpose: "any" },
       { src: images["nap-ghost-icon-512.png"].src, sizes: "512x512", type: "image/png", purpose: "any" },
