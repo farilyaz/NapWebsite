@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/waitlist" },
   robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
-export const viewport: Viewport = { themeColor: "#1c5fb8" };
+export const viewport: Viewport = { themeColor: "#0e3478" };
 
 export default function WaitlistPage() {
   return (

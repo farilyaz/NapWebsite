@@ -1,7 +1,7 @@
 /* Light blue sky: deeper at the top, paler toward the horizon, with a soft
    bright haze behind the copy for depth. Clouds and type are white on it. */
 .page {
-  --nap-background: #3c82d4;
+  --nap-background: #1d55a8;
   --nap-foreground: #ffffff;
   --nap-muted: rgba(205, 216, 230, 0.78);
   --nap-ink: #0d2b4d;
@@ -11,9 +11,9 @@
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(80% 45% at 50% 100%, rgba(255, 255, 255, 0.35), transparent 75%),
-    radial-gradient(90% 55% at 50% 0%, rgba(15, 70, 160, 0.45), transparent 70%),
-    linear-gradient(180deg, #1c5fb8 0%, #3c82d4 50%, #74aee8 100%);
+    radial-gradient(80% 45% at 50% 100%, rgba(255, 255, 255, 0.22), transparent 75%),
+    radial-gradient(90% 55% at 50% 0%, rgba(8, 30, 80, 0.5), transparent 70%),
+    linear-gradient(180deg, #0e3478 0%, #1d55a8 50%, #4886d2 100%);
   color: var(--nap-foreground);
 }
 
@@ -46,7 +46,7 @@
 
 .hero h1 {
   margin: 0;
-  color: var(--nap-muted);
+  color: #fff;
   font-size: 30px;
   font-weight: 500;
   line-height: 1.32;
@@ -54,12 +54,18 @@
   text-align: center;
   text-wrap: balance;
   font-kerning: normal;
-  text-shadow: 0 1px 2px rgba(16, 64, 120, 0.12), 0 2px 22px rgba(16, 64, 120, 0.3);
+  text-shadow: 0 1px 2px rgba(6, 24, 64, 0.25), 0 2px 24px rgba(6, 24, 64, 0.35);
 }
 
 .hero h1 strong {
-  color: var(--nap-foreground);
-  font-weight: 600;
+  display: block; /* the promise gets its own line; the detail follows */
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 700px) {
+  .hero h1 strong { display: inline; }
 }
 
 @media (max-width: 1000px) {
@@ -119,7 +125,7 @@
 
 :global(html):has(.page),
 :global(body):has(.page) {
-  background: #3c82d4;
+  background: #1d55a8;
 }
 
 /* Mac desktops get the download; phones, tablets and other systems get the waitlist. */

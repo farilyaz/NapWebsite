@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1c5fb8",
+  themeColor: "#0e3478",
 };
 
 // Flags anything that isn't a Mac desktop (Windows, Linux, phones, iPads) before hydration,

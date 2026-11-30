@@ -10,7 +10,7 @@ import styles from "./home-white.module.css";
 const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
 
 export const metadata = pageMetadata(pages.home);
-export const viewport: Viewport = { themeColor: "#1c5fb8" };
+export const viewport: Viewport = { themeColor: "#0e3478" };
 
 export default function Home() {
   return (
@@ -26,7 +26,7 @@ export default function Home() {
             <li><img className={styles.cursorLogo} src="/cursor-logo-8bc30dd7.webp" alt="Cursor" width={16} height={16} /></li>
           </ul>
         </div>
-        <h1 id="nap-title"><strong>Your coding agents, all together.</strong> Nap brings Claude Code, Codex, and Cursor into one native Mac app.</h1>
+        <h1 id="nap-title"><strong>Every coding agent. One native Mac app.</strong> Run Claude Code, Codex, and Cursor side by side in Nap.</h1>
         <div className={styles.cta}>
           <span className={styles.forMac}><NapDownloadCta location="hero" /></span>
           <span className={styles.forOthers}>
