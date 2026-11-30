@@ -6,7 +6,8 @@ import { resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, ".next/server/app");
 const origin = "https://www.nap.cx";
-const downloadUrl = "https://pub-ab845f53d3fe41cca7cc63eb753149cd.r2.dev/releases/v0.0.4-notnap.3/NotNap-macos.dmg";
+// Must match app/lib/releases.ts (the visible button and the schema use it).
+const downloadUrl = readFileSync(resolve(root, "app/lib/releases.ts"), "utf8").match(/macDownloadUrl = "([^"]+)"/)[1];
 const preview = !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
 const routes = [
   ["index", "/", "Nap | The Interface For All Your Agents"],
