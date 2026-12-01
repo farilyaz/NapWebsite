@@ -83,4 +83,6 @@ for (const s of [192, 256, 512]) {
 }
 // Background-free mark for in-page use (e.g. the waitlist logo).
 await writeFile(resolve(root, "public/nap-ghost-mark.png"), await render(96, { padding: 0.04, background: clear }));
+// Large transparent mark for the social card (app/opengraph-image.tsx).
+await writeFile(resolve(root, "assets/nap-ghost-mark-256.png"), await render(256, { padding: 0.02, background: clear }));
 console.log("icons written");

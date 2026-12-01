@@ -48,7 +48,7 @@ export function pageMetadata(page: Page): Metadata {
       url: page.path,
       siteName: site.name,
       locale: "en_US",
-      images: [{ url: site.image, width: 1200, height: 630, type: "image/png", alt: "Nap — Your agents. All together. Native AI coding app for Mac." }],
+      images: [{ url: site.image, width: 1200, height: 630, type: "image/png", alt: "Nap — An app that supports your nap schedule. Your agents work while you don’t." }],
     },
     twitter: {
       card: "summary_large_image",
@@ -56,7 +56,7 @@ export function pageMetadata(page: Page): Metadata {
       creator: "@nap_cx",
       title: page.title,
       description: page.description,
-      images: [{ url: site.image, alt: "Nap — Native AI coding app for Mac" }],
+      images: [{ url: site.image, alt: "Nap — An app that supports your nap schedule." }],
     },
   };
 }
