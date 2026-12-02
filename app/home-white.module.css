@@ -29,7 +29,8 @@
 }
 
 /* Small Docs link, top right */
-.nav { position: absolute; z-index: 2; top: 20px; right: 24px; }
+.nav { position: absolute; z-index: 2; top: 28px; right: 64px; }
+@media (max-width: 700px) { .nav { top: 22px; right: 32px; } }
 .nav a { display: block; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; background: rgba(12, 52, 115, 0.22); color: #fff; font-size: 13px; font-weight: 500; line-height: 18px; transition: background 0.2s ease; }
 .nav a:hover { background: rgba(12, 52, 115, 0.5); }
 

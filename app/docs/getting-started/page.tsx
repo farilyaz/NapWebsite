@@ -1,5 +1,5 @@
 import Link from "next/link";
-import DocPage from "../doc-page";
+import DocPage, { Keys } from "../doc-page";
 import { pages, pageMetadata } from "../../lib/seo";
 import { macDownloadUrl } from "../../lib/releases";
 
@@ -8,31 +8,27 @@ export const metadata = pageMetadata(pages.start);
 export default function GettingStarted() {
   return (
     <DocPage page={pages.start} title="Getting started" lead="From download to your first task in a few minutes.">
-      <h2 id="requirements">What you need</h2>
+      <h2 id="requirements">Requirements</h2>
       <ul>
-        <li>A Mac with Apple silicon (M1 or newer), running macOS 13 or later.</li>
-        <li>At least one agent: Claude Code, Codex or Cursor, with your own account for it.</li>
-        <li>Git, if you want branches, worktrees and code review.</li>
+        <li>A Mac with Apple silicon, on macOS 13 or later</li>
+        <li>An account with Claude Code, Codex or Cursor</li>
+        <li>Git, for branches, worktrees and code review</li>
       </ul>
       <p>On Windows, Linux or an Intel Mac? <Link href="/waitlist" prefetch={false}>Join the waitlist</Link>.</p>
-      <h2 id="install">Install Nap</h2>
+      <h2 id="install">Install</h2>
       <ol>
-        <li><a href={macDownloadUrl}>Download Nap for macOS</a>.</li>
-        <li>Open the downloaded file and drag Nap into Applications.</li>
-        <li>Open Nap from Applications. It is signed and notarized by Apple’s Developer ID process.</li>
+        <li><a href={macDownloadUrl}>Download Nap</a> and open the file.</li>
+        <li>Drag Nap into Applications, then open it from there.</li>
+        <li>In <strong>Settings → Providers</strong>, check that your agent is ready. If it isn’t, see <Link href={pages.agents.path} prefetch={false}>Your agents</Link>.</li>
       </ol>
-      <h2 id="connect">Connect an agent</h2>
-      <p>Open Settings and go to Providers to see which agents Nap found on your Mac. If one is missing or signed out, follow the steps in <Link href={pages.agents.path}>Your agents</Link>.</p>
-      <h2 id="project">Open a project</h2>
-      <p>Choose a folder on your Mac, or clone a repository from GitHub. Each project gets its own space in the sidebar.</p>
-      <h2 id="first-task">Send your first task</h2>
+      <h2 id="first-task">Your first task</h2>
       <ol>
-        <li>Press <kbd>⌘ N</kbd> to start a thread.</li>
-        <li>Pick an agent and model next to the send button.</li>
-        <li>Describe what you want. Start small, in a project you know well.</li>
-        <li>When it finishes, press <kbd>⌘ D</kbd> to look through the changes before you keep them.</li>
+        <li>Open a project folder, or clone one from GitHub.</li>
+        <li>Press <Keys of="⌘ N" /> to start a thread.</li>
+        <li>Choose a model beside the send button, then describe the task.</li>
+        <li>When the agent is done, press <Keys of="⌘ D" /> to review the changes.</li>
       </ol>
-      <p>Then do what the app is named after.</p>
+      <p>Start with something small, in a project you know well.</p>
     </DocPage>
   );
 }
