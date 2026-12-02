@@ -4,6 +4,7 @@ import Link from "next/link";
 import StructuredData from "./components/structured-data";
 import AsciiClouds from "./components/ascii-clouds";
 import NapDownloadCta from "./components/nap-download-cta";
+import images from "./lib/image-assets.json";
 import { pages, pageMetadata, homeSchema } from "./lib/seo";
 import styles from "./home-white.module.css";
 
@@ -17,6 +18,7 @@ export default function Home() {
     <main className={`${styles.page} ${mono.variable}`}>
       <StructuredData data={homeSchema()} />
       <AsciiClouds className={styles.clouds} />
+      <Link href="/" className={styles.logo} prefetch={false} aria-label="Nap"><img src={images["nap-ghost-mark.png"].src} width={28} height={28} alt="" /></Link>
       <nav className={styles.nav} aria-label="Main"><Link href={pages.docs.path} prefetch={false}>Docs</Link></nav>
       <section className={styles.hero} aria-labelledby="nap-title">
         <div className={styles.onboard}>

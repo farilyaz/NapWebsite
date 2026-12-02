@@ -37,14 +37,64 @@ export const pages = {
     description: "Connect Claude Code, Codex, and Cursor to Nap. How signing in works, how to switch models, and how approvals keep you in control.",
     keywords: ["Nap Claude Code", "Nap Codex", "Nap Cursor"],
   },
-  features: {
-    path: "/docs/features", title: pageTitle("Features"),
-    description: "A tour of the Nap workspace: spaces and threads, queued follow-ups, worktrees, code review, terminals, source control, and more.",
-    keywords: ["Nap features", "Nap worktrees", "Nap code review"],
+  concepts: {
+    path: "/docs/concepts", title: pageTitle("Core Concepts"),
+    description: "How projects, spaces and threads fit together in Nap, what thread states mean, and how settling, pinning and forking keep work organized.",
+    keywords: ["Nap Core Concepts"],
+  },
+  composer: {
+    path: "/docs/composer", title: pageTitle("Composer and Queue"),
+    description: "Write prompts in Nap: models and effort, attachments, file mentions, slash commands, queued follow-ups, steering, and the prompt stash.",
+    keywords: ["Nap Composer and Queue"],
+  },
+  worktrees: {
+    path: "/docs/worktrees", title: pageTitle("Git Worktrees"),
+    description: "Run agents in parallel with Git worktrees in Nap: where they live, how branches and submodules work, setup scripts, and cleanup.",
+    keywords: ["Nap Git Worktrees"],
+  },
+  review: {
+    path: "/docs/review", title: pageTitle("Review Changes"),
+    description: "Read diffs, commit, push and open pull requests in Nap, and connect GitHub, GitLab, Bitbucket, Azure DevOps or Forgejo.",
+    keywords: ["Nap Review Changes"],
+  },
+  terminals: {
+    path: "/docs/terminals", title: pageTitle("Terminals and Actions"),
+    description: "Use terminals in Nap and save the commands you run often as project actions, with setup scripts and preview URLs.",
+    keywords: ["Nap Terminals and Actions"],
+  },
+  browser: {
+    path: "/docs/browser", title: pageTitle("Browser and Screenshots"),
+    description: "Preview your app inside Nap, control whether agents can use the browser, and send screenshots of other apps to a thread.",
+    keywords: ["Nap Browser and Screenshots"],
+  },
+  napJson: {
+    path: "/docs/nap-json", title: pageTitle("nap.json Reference"),
+    description: "The nap.json project file: every field, type and default, with examples for setup scripts, worktrees, submodules and previews.",
+    keywords: ["Nap nap.json Reference"],
+  },
+  settings: {
+    path: "/docs/settings", title: pageTitle("Settings Reference"),
+    description: "Every Nap settings page explained, with the defaults that matter and how project settings override global ones.",
+    keywords: ["Nap Settings Reference"],
+  },
+  data: {
+    path: "/docs/data", title: pageTitle("Files and Data"),
+    description: "Where Nap keeps its database, settings, keybindings, logs and worktrees on your Mac, plus backups, resets and environment variables.",
+    keywords: ["Nap Files and Data"],
+  },
+  security: {
+    path: "/docs/security", title: pageTitle("Security and Privacy"),
+    description: "What agents can do on your Mac, how access and approvals work in Nap, and exactly which usage analytics the app sends.",
+    keywords: ["Nap Security and Privacy"],
+  },
+  faq: {
+    path: "/docs/faq", title: pageTitle("FAQ"),
+    description: "Short answers about Nap: cost, platforms, accounts, models, data, worktrees, and how it compares with running agents in a terminal.",
+    keywords: ["Nap FAQ"],
   },
   shortcuts: {
     path: "/docs/shortcuts", title: pageTitle("Keyboard Shortcuts"),
-    description: "The default keyboard shortcuts in Nap for threads, the composer, models, code changes, and terminals, and how to change them.",
+    description: "Every default keyboard shortcut in Nap, and how to change them with keybindings.json: key syntax, commands and conditions.",
     keywords: ["Nap shortcuts", "Nap keybindings"],
   },
   troubleshooting: {

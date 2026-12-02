@@ -1,6 +1,5 @@
 import Link from "next/link";
 import DocPage from "../../doc-page";
-import Scene from "../../scene";
 import { pages, pageMetadata } from "../../../lib/seo";
 import { formatDate } from "../format-date";
 
@@ -20,8 +19,6 @@ export default function Post() {
       <p>Different agents fit different people and different tasks. You might prefer one for exploring a codebase and another for a focused implementation. Choosing an interface should not mean giving up that choice. Nap starts with the agents you already use and brings project conversations and code review closer together.</p>
       <p>We care about the everyday details: finding the right project, returning to a conversation, and seeing what actually changed. Those moments are less spectacular than a benchmark, but they determine whether an app feels good after the first afternoon. A Mac interface gives us a clear place to focus on them.</p>
       <p>That is also why we talk about review. More generated code is not automatically better work. An interface should help you inspect the result and make a decision, rather than encourage you to approve something simply because it appeared quickly.</p>
-
-      <Scene name="queue" />
 
       <h2 id="cloud">The longer vision: work that can continue beyond one machine.</h2>
       <p>Looking ahead, we are interested in what Nap could become with cloud workspaces. Imagine starting a bounded task on your Mac, letting it continue in an isolated remote environment, and returning to a clear account of what happened. The appeal is continuity: less setup to repeat, less context to reconstruct, and a consistent place to review the result.</p>

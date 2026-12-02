@@ -1,20 +1,16 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
-import { Geist_Mono } from "next/font/google";
-import AsciiClouds from "../components/ascii-clouds";
 import StructuredData from "../components/structured-data";
 import images from "../lib/image-assets.json";
 import { pages, docSchema, type Page } from "../lib/seo";
-import { macDownloadUrl } from "../lib/releases";
 import styles from "./docs.module.css";
-
-const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
 
 type DocLink = readonly [label: string, page: Page];
 const groups: readonly { title: string; links: readonly DocLink[] }[] = [
-  { title: "Start", links: [["Overview", pages.docs], ["Getting started", pages.start], ["Your agents", pages.agents]] },
-  { title: "Use", links: [["Features", pages.features], ["Shortcuts", pages.shortcuts]] },
-  { title: "Help", links: [["Troubleshooting", pages.troubleshooting]] },
+  { title: "Get started", links: [["Introduction", pages.docs], ["Quickstart", pages.start], ["Connect agents", pages.agents], ["Core concepts", pages.concepts]] },
+  { title: "Guides", links: [["Composer and queue", pages.composer], ["Git worktrees", pages.worktrees], ["Review changes", pages.review], ["Terminals and actions", pages.terminals], ["Browser and screenshots", pages.browser]] },
+  { title: "Reference", links: [["nap.json", pages.napJson], ["Keyboard shortcuts", pages.shortcuts], ["Settings", pages.settings], ["Files and data", pages.data]] },
+  { title: "Help", links: [["Security and privacy", pages.security], ["Troubleshooting", pages.troubleshooting], ["FAQ", pages.faq]] },
 ];
 const links = groups.flatMap((group) => group.links);
 
@@ -49,34 +45,26 @@ export default function DocPage({ page, title, lead, meta, children }: Props) {
   const next = index >= 0 ? links[index + 1] : undefined;
   const toc = headings(children);
   return (
-    <div className={`${styles.shell} ${mono.variable}`}>
+    <div className={styles.shell}>
       <StructuredData data={docSchema(page)} />
       <a className={styles.skip} href="#content">Skip to content</a>
       <header className={styles.header}>
-        <div>
-          <Link href="/" className={styles.brand} prefetch={false} aria-label="Nap Docs, back to the homepage">
-            <img src={images["nap-ghost-mark.png"].src} width={40} height={40} alt="" />
-            <span className={styles.wordmark}><strong>Nap</strong> Docs</span>
-          </Link>
-          <a className={`${styles.download} ${styles.forMac}`} href={macDownloadUrl}>Download</a>
-          <Link className={`${styles.download} ${styles.forOthers}`} href="/waitlist" prefetch={false}>Join the Waitlist</Link>
-        </div>
+        <Link href={pages.docs.path} className={styles.brand} prefetch={false} aria-label="Nap Docs">
+          <img src={images["nap-ghost-mark.png"].src} width={28} height={28} alt="" />
+          <span><strong>Nap</strong> Docs</span>
+        </Link>
+        <Link className={styles.download} href="/" prefetch={false}>Download</Link>
       </header>
-      <div className={page === pages.docs ? `${styles.hero} ${styles.heroHome}` : styles.hero}>
-        <AsciiClouds className={styles.clouds} ink="29,85,168" strength={1.7} />
-        <div className={styles.heroText}>
-          {meta && <div className={styles.meta}>{meta}</div>}
-          <h1>{title}</h1>
-          <p>{lead}</p>
-        </div>
-      </div>
-      <div className={page === pages.docs ? `${styles.columns} ${styles.wide}` : styles.columns}>
-        <nav className={styles.sidebar} aria-label="Docs"><NavLinks page={page} /></nav>
+      <nav className={styles.sidebar} aria-label="Docs"><NavLinks page={page} /></nav>
+      <div className={styles.body}>
         <details className={styles.mobileNav}>
           <summary>{index >= 0 ? links[index][0] : "Menu"}</summary>
           <nav aria-label="Docs menu"><NavLinks page={page} /></nav>
         </details>
         <main id="content" className={styles.content}>
+          {meta && <div className={styles.meta}>{meta}</div>}
+          <h1>{title}</h1>
+          <p className={styles.lead}>{lead}</p>
           {children}
           {(previous || next) && (
             <nav className={styles.pager} aria-label="Previous and next pages">
@@ -99,4 +87,24 @@ export default function DocPage({ page, title, lead, meta, children }: Props) {
 // Keycaps: <Keys of="⌘ ⇧ M" /> draws one cap per key.
 export function Keys({ of }: { of: string }) {
   return <span className={styles.keys}>{of.split(" ").map((key, i) => <kbd key={i}>{key}</kbd>)}</span>;
+}
+
+export function Code({ children }: { children: string }) {
+  return <pre className={styles.code} tabIndex={0}><code>{children}</code></pre>;
+}
+
+export function Note({ children }: { children: ReactNode }) {
+  return <div className={styles.note}>{children}</div>;
+}
+
+// A reference table. The first column is the thing being described.
+export function Ref({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+  return (
+    <div className={styles.table}>
+      <table>
+        <thead><tr>{head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+        <tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
 }

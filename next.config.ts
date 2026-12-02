@@ -11,6 +11,7 @@ const retiredPaths = [
 // The old about page and blog now live under /docs. First match wins.
 const movedPaths = [
   ["/about", "/docs/about"],
+  ["/docs/features", "/docs/concepts"],
   ["/blogs", "/docs/blog"],
   ["/blogs/:slug(why-we-made-nap|parallel-coding-agents|nap-agentic-development-environment)", "/docs/blog/:slug"],
   ["/blogs/:path*", "/docs/blog"],

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import DocPage from "../../doc-page";
-import Scene from "../../scene";
 import { pages, pageMetadata } from "../../../lib/seo";
 import { formatDate } from "../format-date";
 
@@ -22,8 +21,6 @@ export default function Post() {
       <p>A reasonable split is a UI task that uses the agreed interface, a persistence task that implements it, and a read-only review of the expected failure cases. If the interface is still undecided, resolve that first or keep the work sequential.</p>
       <p>Give each implementation task an owner, a list of files it may change, acceptance checks, and a stopping condition. Ask it to report unexpected dependencies instead of expanding its scope silently. Shared configuration and dependency lockfiles deserve an explicit owner.</p>
 
-      <Scene name="threads" />
-
       <h2 id="worktree-isolation">Use Git worktrees to separate checkouts</h2>
       <p>Git worktrees let one repository have multiple working trees, with each task using its own branch and directory. From a repository with no uncommitted work you need to preserve in the task checkout, you can create a task branch with <code>git worktree add ../nap-ui -b task/ui</code>. Create a second task with a different directory and branch name.</p>
       <p>Point each agent at its assigned directory. A new worktree is not a copy of uncommitted changes in your original directory, so commit the shared starting point first when both tasks need it. Install or configure project dependencies in each checkout as the project requires.</p>
@@ -43,7 +40,7 @@ export default function Post() {
 
       <h2 id="nap-parallel-agents">Nap and parallel agents: where it fits</h2>
       <p>Nap is a Mac app for bringing coding agents, project conversations, and code review into one interface. The agent choices shown on the site are Claude Code, Codex, and Cursor. Read the <Link href={pages.ade.path}>Nap workspace guide</Link> for the distinction between the app and the agents it works with.</p>
-      <p>Nap can create a Git worktree for a new thread, so you do not have to set one up by hand. Reviewing and combining the results is still your call. See <Link href={pages.features.path}>Features</Link> for how that works, or read <Link href={pages.vision.path}>why we made Nap</Link> for the thinking behind the workspace and where we hope to take it.</p>
+      <p>Nap can create a Git worktree for a new thread, so you do not have to set one up by hand. Reviewing and combining the results is still your call. See <Link href={pages.worktrees.path}>Git worktrees</Link> for how that works, or read <Link href={pages.vision.path}>why we made Nap</Link> for the thinking behind the workspace and where we hope to take it.</p>
 
       <h2>Do parallel coding agents need different models?</h2>
       <p>No. Parallelism is about separate sessions and task boundaries, not necessarily different models. Choose agents for the work you need, and keep their file ownership and acceptance checks explicit.</p>
