@@ -20,7 +20,7 @@ export default function About() {
       <h2 id="who">Who it’s for</h2>
       <p>People who build software with agents and want to stay in charge of the result. Nap doesn’t replace your agents or your judgement. It gives both somewhere better to work.</p>
       <h2 id="follow">Follow along</h2>
-      <p>Product news is on X at <a href="https://x.com/nap_cx">@nap_cx</a>. Not on a Mac? <Link href="/waitlist" prefetch={false}>Join the waitlist</Link>.</p>
+      <p>Product news is on X at <a href="https://x.com/napdotcx">@napdotcx</a>. Not on a Mac? <Link href="/waitlist" prefetch={false}>Join the waitlist</Link>.</p>
     </DocPage>
   );
 }

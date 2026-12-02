@@ -78,7 +78,7 @@ export default function DocPage({ page, title, lead, meta, children }: Props) {
         </main>
       </div>
       <footer className={styles.footer}>
-        <span>Still stuck? Message <a href="https://x.com/nap_cx">@nap_cx</a> on X.</span>
+        <span>Still stuck? Message <a href="https://x.com/napdotcx">@napdotcx</a> on X.</span>
         <Link href="/" prefetch={false}>nap.cx</Link>
       </footer>
     </div>

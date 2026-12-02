@@ -115,8 +115,8 @@ export function pageMetadata(page: Page): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      site: "@nap_cx",
-      creator: "@nap_cx",
+      site: "@napdotcx",
+      creator: "@napdotcx",
       title: page.title,
       description: page.description,
       images: [{ url: site.image, alt: "Nap — An app that supports your nap schedule." }],
@@ -130,7 +130,7 @@ export function siteSchema() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Organization", "@id": organizationId, name: site.name, alternateName: site.alternateName, url: site.url, logo: { "@type": "ImageObject", url: absolute(site.logo), width: 256, height: 256 }, sameAs: ["https://x.com/nap_cx"] },
+      { "@type": "Organization", "@id": organizationId, name: site.name, alternateName: site.alternateName, url: site.url, logo: { "@type": "ImageObject", url: absolute(site.logo), width: 256, height: 256 }, sameAs: ["https://x.com/napdotcx"] },
       { "@type": "WebSite", "@id": websiteId, name: site.name, alternateName: [site.alternateName, "nap.cx"], url: site.url, description: site.description, publisher: { "@id": organizationId }, inLanguage: "en" },
     ],
   };

@@ -47,7 +47,7 @@ export default function Troubleshooting() {
       <h2 id="updates">An update won’t install</h2>
       <p>Quit Nap, <a href={macDownloadUrl}>download the latest version</a>, and replace the copy in Applications. Don’t delete the <code>.nap</code> folder in your home folder: Nap keeps its data there.</p>
       <h2 id="help">Get help</h2>
-      <p>Message <a href="https://x.com/nap_cx">@nap_cx</a> on X with:</p>
+      <p>Message <a href="https://x.com/napdotcx">@napdotcx</a> on X with:</p>
       <ul>
         <li>your Nap version and macOS version</li>
         <li>which agent you were using</li>
