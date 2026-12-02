@@ -1,4 +1,4 @@
-import DocPage, { Shot } from "../doc-page";
+import DocPage from "../doc-page";
 import { pages, pageMetadata } from "../../lib/seo";
 import images from "../../lib/image-assets.json";
 import styles from "../docs.module.css";
@@ -7,7 +7,7 @@ export const metadata = pageMetadata(pages.design);
 
 export default function Design() {
   return (
-    <DocPage page={pages.design} title="Images & design" lead="Screenshots, logos and colours for articles, videos and posts about Nap.">
+    <DocPage page={pages.design} title="Images & design" lead="Logos and colours for articles, videos and posts about Nap.">
       <h2 id="logo">Logo</h2>
       <p>Keep the ghost’s shape and colours as they are, and leave some space around it.</p>
       <ul className={styles.logos}>
@@ -22,12 +22,6 @@ export default function Design() {
         <li><span style={{ background: "#0d2b4d" }} />Ink<br /><code>#0d2b4d</code></li>
       </ul>
       <p>Text and clouds are white on the sky. The typeface is <a href="https://vercel.com/font">Geist</a>.</p>
-      <h2 id="screenshots">Screenshots</h2>
-      <p>Select an image to open it full size. The projects shown are examples, and details may differ from the latest version.</p>
-      <Shot name="workspace" caption="The workspace" />
-      <Shot name="conversation" caption="A conversation" />
-      <Shot name="queue" caption="The queue" />
-      <Shot name="parallel" caption="Spaces and threads" narrow />
     </DocPage>
   );
 }

@@ -1,10 +1,14 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import Link from "next/link";
+import { Geist_Mono } from "next/font/google";
+import AsciiClouds from "../components/ascii-clouds";
 import StructuredData from "../components/structured-data";
 import images from "../lib/image-assets.json";
 import { pages, docSchema, type Page } from "../lib/seo";
 import { macDownloadUrl } from "../lib/releases";
 import styles from "./docs.module.css";
+
+const mono = Geist_Mono({ subsets: ["latin"], display: "swap", variable: "--font-geist-mono" });
 
 type DocLink = readonly [label: string, page: Page];
 const groups: readonly { title: string; links: readonly DocLink[] }[] = [
@@ -45,28 +49,34 @@ export default function DocPage({ page, title, lead, meta, children }: Props) {
   const next = index >= 0 ? links[index + 1] : undefined;
   const toc = headings(children);
   return (
-    <div className={styles.shell}>
+    <div className={`${styles.shell} ${mono.variable}`}>
       <StructuredData data={docSchema(page)} />
       <a className={styles.skip} href="#content">Skip to content</a>
       <header className={styles.header}>
         <div>
           <Link href="/" className={styles.brand} prefetch={false} aria-label="Nap Docs, back to the homepage">
-            <strong>Nap</strong> <span>Docs</span>
+            <img src={images["nap-ghost-mark.png"].src} width={40} height={40} alt="" />
+            <span className={styles.wordmark}><strong>Nap</strong> Docs</span>
           </Link>
           <a className={`${styles.download} ${styles.forMac}`} href={macDownloadUrl}>Download</a>
           <Link className={`${styles.download} ${styles.forOthers}`} href="/waitlist" prefetch={false}>Join the Waitlist</Link>
         </div>
       </header>
-      <div className={styles.columns}>
+      <div className={page === pages.docs ? `${styles.hero} ${styles.heroHome}` : styles.hero}>
+        <AsciiClouds className={styles.clouds} ink="29,85,168" strength={1.7} />
+        <div className={styles.heroText}>
+          {meta && <div className={styles.meta}>{meta}</div>}
+          <h1>{title}</h1>
+          <p>{lead}</p>
+        </div>
+      </div>
+      <div className={page === pages.docs ? `${styles.columns} ${styles.wide}` : styles.columns}>
         <nav className={styles.sidebar} aria-label="Docs"><NavLinks page={page} /></nav>
         <details className={styles.mobileNav}>
           <summary>{index >= 0 ? links[index][0] : "Menu"}</summary>
           <nav aria-label="Docs menu"><NavLinks page={page} /></nav>
         </details>
         <main id="content" className={styles.content}>
-          {meta && <div className={styles.meta}>{meta}</div>}
-          <h1>{title}</h1>
-          <p className={styles.lead}>{lead}</p>
           {children}
           {(previous || next) && (
             <nav className={styles.pager} aria-label="Previous and next pages">
@@ -83,26 +93,6 @@ export default function DocPage({ page, title, lead, meta, children }: Props) {
         )}
       </div>
     </div>
-  );
-}
-
-const shots = {
-  workspace: { file: "nap-task-workspace-1448.webp", alt: "The Nap window: spaces and threads on the left, a Codex conversation in the middle, project files on the right." },
-  parallel: { file: "nap-blog-parallel.webp", alt: "Nap’s sidebar with threads grouped under the spaces sndbx, GTX and fx." },
-  conversation: { file: "nap-blog-conversation.webp", alt: "A Codex security review in Nap, showing the request and each command it ran." },
-  queue: { file: "nap-blog-queue.webp", alt: "Queued follow-up messages above Nap’s composer and model picker." },
-} as const;
-
-export function Shot({ name, caption, narrow }: { name: keyof typeof shots; caption: string; narrow?: boolean }) {
-  const { file, alt } = shots[name];
-  const image = images[file];
-  return (
-    <figure className={narrow ? styles.narrow : undefined}>
-      <a href={image.src} aria-label={`Open full-size image: ${caption}`}>
-        <img data-shot={name} src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
-      </a>
-      <figcaption>{caption}</figcaption>
-    </figure>
   );
 }
 

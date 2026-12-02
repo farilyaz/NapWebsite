@@ -54,8 +54,8 @@ export const pages = {
   },
   design: {
     path: "/docs/design", title: pageTitle("Images & Design"),
-    description: "Nap screenshots, the ghost logo, and the brand colours. Download them for an article, a video, or a post about Nap.",
-    keywords: ["Nap logo", "Nap screenshots", "Nap press kit"],
+    description: "The ghost logo and the brand colours. Download them for an article, a video, or a post about Nap.",
+    keywords: ["Nap logo", "Nap press kit"],
   },
   about: {
     path: "/docs/about", title: pageTitle("About"),

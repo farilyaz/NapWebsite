@@ -1,5 +1,6 @@
 import Link from "next/link";
-import DocPage, { Shot } from "../../doc-page";
+import DocPage from "../../doc-page";
+import Scene from "../../scene";
 import { pages, pageMetadata } from "../../../lib/seo";
 import { formatDate } from "../format-date";
 
@@ -15,7 +16,7 @@ export default function Post() {
       <p>Nap is the app around the coding workflow. The agent you choose supplies the coding behaviour; Nap provides the surrounding workspace. The agent choices currently shown on the Nap website are Claude Code, Codex, and Cursor.</p>
       <p>That distinction matters when evaluating an ADE. A convenient interface does not make an agent infallible, remove provider limits, or guarantee that generated code is correct. You still need to understand what access the selected agent has and review what it does.</p>
 
-      <Shot name="conversation" caption="The request, the response and command activity stay in one conversation." />
+      <Scene name="conversation" />
 
       <h2>What belongs in an agentic development environment?</h2>
       <p>Start with project context. Before giving an agent a task, you should know which repository and working directory it will use. A convincing answer about the wrong checkout is still the wrong answer.</p>

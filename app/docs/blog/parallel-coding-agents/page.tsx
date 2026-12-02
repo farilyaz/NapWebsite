@@ -1,5 +1,6 @@
 import Link from "next/link";
-import DocPage, { Shot } from "../../doc-page";
+import DocPage from "../../doc-page";
+import Scene from "../../scene";
 import { pages, pageMetadata } from "../../../lib/seo";
 import { formatDate } from "../format-date";
 
@@ -21,7 +22,7 @@ export default function Post() {
       <p>A reasonable split is a UI task that uses the agreed interface, a persistence task that implements it, and a read-only review of the expected failure cases. If the interface is still undecided, resolve that first or keep the work sequential.</p>
       <p>Give each implementation task an owner, a list of files it may change, acceptance checks, and a stopping condition. Ask it to report unexpected dependencies instead of expanding its scope silently. Shared configuration and dependency lockfiles deserve an explicit owner.</p>
 
-      <Shot name="parallel" caption="Spaces keep individual threads together in the sidebar." narrow />
+      <Scene name="threads" />
 
       <h2 id="worktree-isolation">Use Git worktrees to separate checkouts</h2>
       <p>Git worktrees let one repository have multiple working trees, with each task using its own branch and directory. From a repository with no uncommitted work you need to preserve in the task checkout, you can create a task branch with <code>git worktree add ../nap-ui -b task/ui</code>. Create a second task with a different directory and branch name.</p>

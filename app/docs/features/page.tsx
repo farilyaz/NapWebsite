@@ -1,4 +1,5 @@
-import DocPage, { Keys, Shot } from "../doc-page";
+import DocPage, { Keys } from "../doc-page";
+import Scene from "../scene";
 import { pages, pageMetadata } from "../../lib/seo";
 import styles from "../docs.module.css";
 
@@ -9,13 +10,13 @@ export default function Features() {
     <DocPage page={pages.features} title="Features" lead="The parts of Nap you’ll use every day.">
       <h2 id="threads">Spaces and threads</h2>
       <p>Each project is a space. Each task is a thread inside it. The sidebar shows what’s running, what’s finished, and what needs you.</p>
-      <Shot name="parallel" caption="Several projects, each with its own threads." narrow />
+      <Scene name="threads" />
       <h2 id="conversation">Conversations</h2>
       <p>Replies, commands and file edits appear in order, so you can see how an agent got its answer.</p>
-      <Shot name="conversation" caption="A review, with every command it ran." />
+      <Scene name="conversation" />
       <h2 id="queue">Queue</h2>
       <p>Keep typing while an agent works. Messages wait above the composer, where you can edit, remove or send them. Press <Keys of="⌘ ⇧ ↵" /> to steer the agent with one now.</p>
-      <Shot name="queue" caption="Messages waiting their turn." />
+      <Scene name="queue" />
       <h2 id="review">Review and worktrees</h2>
       <p>Press <Keys of="⌘ D" /> to see what changed. To run agents side by side, start each thread in its own Git worktree: a separate folder and branch. Ports, databases and credentials are still shared.</p>
       <h2 id="more">Also built in</h2>

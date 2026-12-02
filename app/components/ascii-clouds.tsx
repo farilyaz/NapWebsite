@@ -259,7 +259,7 @@ export default function AsciiClouds({ className, ink = "255,255,255", strength =
 
     const loop = (now: number) => {
       if (!running) return;
-      if (now - last > 30) { draw(now, Math.min(0.05, (now - last) / 1000)); last = now; }
+      if (now - last > 30 && !(canvas.getBoundingClientRect().bottom < 0)) { draw(now, Math.min(0.05, (now - last) / 1000)); last = now; }
       raf = requestAnimationFrame(loop);
     };
 
