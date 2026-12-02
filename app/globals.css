@@ -6,6 +6,8 @@
   --nap-background: #ffffff;
   --nap-foreground: #0a0a0a;
   --nap-muted: #7a7a7a;
+  /* One page gutter everywhere: 9% of the window, and content never wider than 1240px. */
+  --gutter: max(clamp(20px, 9vw, 140px), calc((100vw - 1240px) / 2));
   color-scheme: light;
   background: var(--nap-background);
   color: var(--nap-foreground);
@@ -16,6 +18,8 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 html, body { min-height: 100%; overscroll-behavior-y: none; }
 body { display: flex; flex-direction: column; min-height: 100svh; background: var(--nap-background); color: var(--nap-foreground); }

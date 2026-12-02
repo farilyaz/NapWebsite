@@ -7,6 +7,8 @@ const root = resolve(import.meta.dirname, "..");
 const sources = [
   "apple-mark.svg",
   "nap-ghost-icon-192.png", "nap-ghost-icon-256.png", "nap-ghost-icon-512.png", "nap-ghost-mark.png",
+  // Real captures of Nap 0.0.9 for the docs.
+  "nap-app-workspace.webp", "nap-app-changes.webp", "nap-app-models.webp", "nap-app-repos.webp", "nap-app-script.webp", "nap-app-lead.webp", "nap-app-settings.webp",
 ];
 const manifest = {};
 for (const source of sources) {

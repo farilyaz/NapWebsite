@@ -1,16 +1,16 @@
 /* Docs: plain white, left aligned, with the sky blue kept for type and actions. */
-.shell { --ink: #16202e; --blue: #1d55a8; --body: #3d4756; --muted: #6b7583; --line: #e8ecf1; --wash: #f6f8fb; --pad: 48px; --side: 272px; --top: 64px; flex: 1; background: #fff; color: var(--body); }
+.shell { --ink: #16202e; --blue: #1d55a8; --body: #3d4756; --muted: #6b7583; --line: #e8ecf1; --wash: #f6f8fb; --side: 208px; --top: 64px; flex: 1; background: #fff; color: var(--body); }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 5; padding: 8px 14px; background: #fff; color: var(--ink); }
 .skip:focus { top: 12px; }
 
-.header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: var(--top); padding-inline: var(--pad); border-bottom: 1px solid var(--line); background: #fff; }
+.header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: var(--top); padding-inline: var(--gutter); border-bottom: 1px solid var(--line); background: #fff; }
 .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: 16px; line-height: 1; letter-spacing: -0.02em; }
 .brand span { color: var(--muted); font-weight: 300; }
 .brand strong { color: var(--ink); font-style: italic; font-weight: 750; }
 .download { padding: 7px 15px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 13px; font-weight: 500; line-height: 18px; transition: background 0.2s ease; }
 .download:hover { background: #0e3478; }
 
-.sidebar { position: fixed; z-index: 2; top: var(--top); bottom: 0; left: 0; width: var(--side); padding: 32px 20px 48px var(--pad); overflow-y: auto; border-right: 1px solid var(--line); background: #fff; scrollbar-width: thin; scrollbar-color: #dde3ea transparent; }
+.sidebar { position: fixed; z-index: 2; top: var(--top); bottom: 0; left: var(--gutter); width: var(--side); padding: 40px 16px 48px 0; overflow-y: auto; border-right: 1px solid var(--line); background: #fff; scrollbar-width: thin; scrollbar-color: #dde3ea transparent; }
 .group + .group { margin-top: 26px; }
 .group p, .toc p { margin-bottom: 6px; color: var(--ink); font-size: 12.5px; font-weight: 600; line-height: 20px; }
 .group a, .toc a { display: block; padding: 4px 0; color: var(--muted); font-size: 13px; line-height: 20px; transition: color 0.15s ease; }
@@ -18,8 +18,8 @@
 .group a[aria-current] { color: var(--blue); font-weight: 500; }
 .mobileNav { display: none; }
 
-.body { display: grid; grid-template-columns: minmax(0, 720px) 176px; justify-content: space-between; gap: 64px; max-width: 1120px; margin-left: var(--side); padding: 48px 48px 112px 64px; }
-.toc { position: sticky; top: calc(var(--top) + 48px); align-self: start; }
+.body { display: grid; grid-template-columns: minmax(0, 720px) 168px; justify-content: space-between; gap: 48px; margin: 0 var(--gutter) 0 calc(var(--gutter) + var(--side)); padding: 40px 0 112px 56px; }
+.toc { position: sticky; top: calc(var(--top) + 40px); align-self: start; }
 .toc a { font-size: 12.5px; line-height: 18px; }
 
 .content { min-width: 0; font-size: 15px; line-height: 1.7; }
@@ -44,6 +44,8 @@
 .note { margin: 20px 0; padding: 14px 18px; border-radius: 10px; background: #f0f5fc; color: #2b4468; font-size: 14.5px; }
 .note strong { color: var(--blue); }
 .note p + p { margin-top: 8px; }
+
+.shot { width: 100%; margin: 24px 0 28px; border: 1px solid var(--line); border-radius: 12px; }
 
 .keys { display: inline-flex; gap: 3px; vertical-align: 1px; white-space: nowrap; }
 td .keys + .keys { margin-left: 10px; }
@@ -100,10 +102,10 @@ td .keys + .keys { margin-left: 10px; }
   .toc { display: none; }
 }
 @media (max-width: 860px) {
-  .shell { --pad: 20px; --top: 60px; }
+  .shell { --top: 60px; }
   .sidebar { display: none; }
-  .body { display: block; margin-left: 0; padding: 0 20px 72px; }
-  .mobileNav { display: block; margin: 0 -20px 32px; padding-inline: 20px; border-bottom: 1px solid var(--line); }
+  .body { display: block; margin: 0 var(--gutter); padding: 0 0 72px; }
+  .mobileNav { display: block; margin: 0 calc(-1 * var(--gutter)) 32px; padding-inline: var(--gutter); border-bottom: 1px solid var(--line); }
   .mobileNav summary { display: flex; align-items: center; justify-content: space-between; min-height: 46px; color: var(--ink); font-size: 14px; font-weight: 500; list-style: none; cursor: pointer; }
   .mobileNav summary::-webkit-details-marker { display: none; }
   .mobileNav summary::after { content: ""; width: 7px; height: 7px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }

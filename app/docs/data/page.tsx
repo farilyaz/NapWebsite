@@ -10,7 +10,7 @@ export default function Page() {
       <h2 id="layout">Folder layout</h2>
       <p>Everything lives in <code>~/.nap/userdata</code>:</p>
       <Ref head={["Path", "Contents"]} rows={[
-        [<><code key="c">state.sqlite</code></>, <>Projects, threads and messages</>],
+        [<><code key="c">state.sqlite</code></>, <>Projects, spaces and messages</>],
         [<><code key="c">settings.json</code></>, <>Settings</>],
         [<><code key="c">desktop-settings.json</code></>, <>Settings for the Mac app itself</>],
         [<><code key="c">keybindings.json</code></>, <>Keyboard shortcuts</>],

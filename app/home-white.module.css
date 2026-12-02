@@ -29,9 +29,9 @@
 }
 
 /* Logo top left (same spot as in the docs header) and the Docs link top right */
-.logo { position: absolute; z-index: 2; top: 18px; left: 48px; }
-.nav { position: absolute; z-index: 2; top: 15px; right: 64px; }
-@media (max-width: 860px) { .logo { top: 16px; left: 20px; } .nav { top: 13px; right: 32px; } }
+.logo { position: absolute; z-index: 2; top: 18px; left: var(--gutter); }
+.nav { position: absolute; z-index: 2; top: 15px; right: var(--gutter); }
+@media (max-width: 860px) { .logo { top: 16px; } .nav { top: 13px; } }
 .nav a { display: block; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; background: rgba(12, 52, 115, 0.22); color: #fff; font-size: 13px; font-weight: 500; line-height: 18px; transition: background 0.2s ease; }
 .nav a:hover { background: rgba(12, 52, 115, 0.5); }
 

@@ -8,7 +8,7 @@ import styles from "./docs.module.css";
 type DocLink = readonly [label: string, page: Page];
 const groups: readonly { title: string; links: readonly DocLink[] }[] = [
   { title: "Get started", links: [["Introduction", pages.docs], ["Quickstart", pages.start], ["Connect agents", pages.agents], ["Core concepts", pages.concepts]] },
-  { title: "Guides", links: [["Composer and queue", pages.composer], ["Git worktrees", pages.worktrees], ["Review changes", pages.review], ["Terminals and actions", pages.terminals], ["Browser and screenshots", pages.browser]] },
+  { title: "Guides", links: [["Composer and queue", pages.composer], ["Git worktrees", pages.worktrees], ["Review changes", pages.review], ["Terminal and scripts", pages.terminals]] },
   { title: "Reference", links: [["nap.json", pages.napJson], ["Keyboard shortcuts", pages.shortcuts], ["Settings", pages.settings], ["Files and data", pages.data]] },
   { title: "Help", links: [["Security and privacy", pages.security], ["Troubleshooting", pages.troubleshooting], ["FAQ", pages.faq]] },
 ];
@@ -107,4 +107,10 @@ export function Ref({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
       </table>
     </div>
   );
+}
+
+// Real captures of the app. Listed in scripts/optimize-images.mjs.
+export function Shot({ name, alt }: { name: "workspace" | "changes" | "models" | "repos" | "script" | "lead" | "settings"; alt: string }) {
+  const image = images[`nap-app-${name}.webp`];
+  return <img className={styles.shot} src={image.src} width={image.width} height={image.height} style={{ maxWidth: image.width / 2 }} alt={alt} loading="lazy" decoding="async" />;
 }

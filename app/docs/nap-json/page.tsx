@@ -34,13 +34,13 @@ export default function Page() {
       <Ref head={["Field", "Type", "Default", "Description"]} rows={[
         [<><code key="c">$schema</code></>, <>string</>, <></>, <>Schema address, usually <code key="c">nap://app/schema/nap.json</code>.</>],
         [<><code key="c">iconPath</code></>, <>string</>, <></>, <>Path to the project icon, relative to the repository. Up to 512 characters.</>],
-        [<><code key="c">defaultThreadEnvMode</code></>, <>“local” or “worktree”</>, <><code key="c">local</code></>, <>Where new threads start.</>],
+        [<><code key="c">defaultThreadEnvMode</code></>, <>“local” or “worktree”</>, <><code key="c">local</code></>, <>Where new work starts. Spaces use an isolated copy.</>],
         [<><code key="c">worktreeSubmodules</code></>, <>“recursive”, “top-level” or “none”</>, <><code key="c">recursive</code></>, <>Which submodules a new worktree initializes.</>],
-        [<><code key="c">scripts</code></>, <>array</>, <></>, <>Shared project actions. Up to 50.</>],
+        [<><code key="c">scripts</code></>, <>array</>, <></>, <>Shared scripts. Up to 50.</>],
       ]} />
       <h2 id="scripts">Scripts</h2>
       <Ref head={["Field", "Type", "Default", "Description"]} rows={[
-        [<><code key="c">name</code></>, <>string</>, <>required</>, <>Name shown in the actions menu.</>],
+        [<><code key="c">name</code></>, <>string</>, <>required</>, <>Name shown in Run scripts.</>],
         [<><code key="c">command</code></>, <>string</>, <>required</>, <>Shell command, run in a Nap terminal.</>],
         [<><code key="c">icon</code></>, <>string</>, <><code key="c">play</code></>, <>One of <code key="c">play</code>, <code key="c">test</code>, <code key="c">lint</code>, <code key="c">configure</code>, <code key="c">build</code>, <code key="c">debug</code>.</>],
         [<><code key="c">runOnWorktreeCreate</code></>, <>boolean</>, <><code key="c">false</code></>, <>Run after a worktree is created for a new thread.</>],

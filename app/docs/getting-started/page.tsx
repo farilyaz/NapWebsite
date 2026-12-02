@@ -1,5 +1,5 @@
 import Link from "next/link";
-import DocPage, { Keys, Code } from "../doc-page";
+import DocPage, { Keys, Code, Note, Shot } from "../doc-page";
 import { pages, pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata(pages.start);
@@ -12,7 +12,7 @@ export default function Page() {
         <li>A Mac with Apple silicon, on macOS 13 or later</li>
         <li>An account for at least one of Claude Code, Codex or Cursor</li>
         <li>That agent’s command-line tool, installed and signed in</li>
-        <li>Git, for branches, worktrees and reviewing changes</li>
+        <li>Git, and the GitHub CLI signed in to your account</li>
       </ul>
       <p>On Windows, Linux or an Intel Mac? <Link href="/waitlist" prefetch={false}>Join the waitlist</Link>.</p>
       <h2 id="install">1. Install Nap</h2>
@@ -21,28 +21,27 @@ export default function Page() {
         <li>Drag Nap into Applications.</li>
         <li>Open it from Applications, not from the disk image.</li>
       </ol>
-      <h2 id="connect">2. Connect an agent</h2>
-      <p>If you already use Claude Code, Codex or Cursor in a terminal, Nap should find it. Open <strong>Settings → Providers</strong> and check that it shows as ready. Otherwise follow <Link href={pages.agents.path} prefetch={false}>Connect agents</Link>.</p>
-      <h2 id="project">3. Open a project</h2>
-      <p>Add a folder from your Mac, or clone a repository by pasting its URL. A Git repository works best, because Nap can then show changes, switch branches and create worktrees.</p>
-      <h2 id="first-task">4. Send your first task</h2>
+      <h2 id="github">2. Sign in to GitHub</h2>
+      <p>Nap works with GitHub repositories. Sign in once in a terminal:</p>
+      <Code>{`gh auth login`}</Code>
+      <h2 id="connect">3. Connect an agent</h2>
+      <p>If you already use Claude Code, Codex or Cursor in a terminal, its models should appear in Nap. If they don’t, see <Link href={pages.agents.path} prefetch={false}>Connect agents</Link>.</p>
+      <h2 id="project">4. Open a project</h2>
+      <p>Press <strong>+</strong> beside Spaces. Open a folder on your Mac, or clone a repository.</p>
+      <Shot name="repos" alt="The menu beside Spaces, with the options to pick a project, open one, or clone a repository." />
+      <Note><p><strong>Is your folder on GitHub yet?</strong> If it has no GitHub remote, Nap offers to create a private repository, link the folder and push the current branch. Press Create only if you want that.</p></Note>
+      <h2 id="first-task">5. Send your first task</h2>
       <ol>
-        <li>Press <Keys of="⌘ N" /> to start a thread.</li>
+        <li>Press <strong>Create</strong> for a new space.</li>
         <li>Press <Keys of="⌘ ⇧ M" /> to choose a model.</li>
-        <li>Describe one small, checkable task, then send it.</li>
+        <li>Describe one small task you can check, then send it.</li>
       </ol>
       <p>A good first prompt says what to change, where, and how to check it:</p>
       <Code>{`The date on the invoice page shows in US format.
-Change it to the user's locale. The formatter is in src/lib/dates.ts.
-Run the tests in src/lib when you're done.`}</Code>
-      <h2 id="review">5. Review the result</h2>
-      <p>Press <Keys of="⌘ D" /> to see what changed. Ask for corrections in the same thread, and commit when you’re happy. See <Link href={pages.review.path} prefetch={false}>Review changes</Link>.</p>
-      <h2 id="next">Next steps</h2>
-      <ul>
-        <li>Learn how <Link href={pages.concepts.path} prefetch={false}>spaces and threads</Link> are organized.</li>
-        <li>Run two tasks at once with <Link href={pages.worktrees.path} prefetch={false}>Git worktrees</Link>.</li>
-        <li>Share setup scripts with your team in <Link href={pages.napJson.path} prefetch={false}>nap.json</Link>.</li>
-      </ul>
+Change it to the user's locale. The formatter is in src/lib/dates.js.
+Run the tests when you're done.`}</Code>
+      <h2 id="review">6. Review the result</h2>
+      <p>Open <strong>Updates</strong> on the right to see what changed. See <Link href={pages.review.path} prefetch={false}>Review changes</Link>.</p>
     </DocPage>
   );
 }

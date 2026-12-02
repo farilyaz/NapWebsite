@@ -33,5 +33,54 @@
     "height": 96,
     "bytes": 4685,
     "originalBytes": 4685
+  },
+  "nap-app-workspace.webp": {
+    "src": "/nap-app-workspace-dd068853.webp",
+    "width": 2560,
+    "height": 1600,
+    "bytes": 60994,
+    "originalBytes": 60994
+  },
+  "nap-app-changes.webp": {
+    "src": "/nap-app-changes-f3522ce6.webp",
+    "width": 750,
+    "height": 600,
+    "bytes": 15572,
+    "originalBytes": 15572
+  },
+  "nap-app-models.webp": {
+    "src": "/nap-app-models-e542a7f3.webp",
+    "width": 1644,
+    "height": 1200,
+    "bytes": 33940,
+    "originalBytes": 33940
+  },
+  "nap-app-repos.webp": {
+    "src": "/nap-app-repos-46105cc7.webp",
+    "width": 1280,
+    "height": 800,
+    "bytes": 28480,
+    "originalBytes": 28480
+  },
+  "nap-app-script.webp": {
+    "src": "/nap-app-script-4ec11606.webp",
+    "width": 634,
+    "height": 600,
+    "bytes": 11808,
+    "originalBytes": 11808
+  },
+  "nap-app-lead.webp": {
+    "src": "/nap-app-lead-76e781d5.webp",
+    "width": 1090,
+    "height": 620,
+    "bytes": 9104,
+    "originalBytes": 9104
+  },
+  "nap-app-settings.webp": {
+    "src": "/nap-app-settings-b301e9d2.webp",
+    "width": 1392,
+    "height": 856,
+    "bytes": 42244,
+    "originalBytes": 42244
   }
 }

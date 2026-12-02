@@ -39,12 +39,12 @@ export const pages = {
   },
   concepts: {
     path: "/docs/concepts", title: pageTitle("Core Concepts"),
-    description: "How projects, spaces and threads fit together in Nap, what thread states mean, and how settling, pinning and forking keep work organized.",
+    description: "How projects, spaces and threads fit together in Nap, what thread states mean, and how pinning and archiving keep work organized.",
     keywords: ["Nap Core Concepts"],
   },
   composer: {
     path: "/docs/composer", title: pageTitle("Composer and Queue"),
-    description: "Write prompts in Nap: models and effort, attachments, file mentions, slash commands, queued follow-ups, steering, and the prompt stash.",
+    description: "Write prompts in Nap: models and effort, prompts that work, queued follow-ups, and agent leads.",
     keywords: ["Nap Composer and Queue"],
   },
   worktrees: {
@@ -54,18 +54,13 @@ export const pages = {
   },
   review: {
     path: "/docs/review", title: pageTitle("Review Changes"),
-    description: "Read diffs, commit, push and open pull requests in Nap, and connect GitHub, GitLab, Bitbucket, Azure DevOps or Forgejo.",
+    description: "Review the changes an agent made in Nap, then commit and push them to GitHub. With a short checklist for every review.",
     keywords: ["Nap Review Changes"],
   },
   terminals: {
-    path: "/docs/terminals", title: pageTitle("Terminals and Actions"),
-    description: "Use terminals in Nap and save the commands you run often as project actions, with setup scripts and preview URLs.",
-    keywords: ["Nap Terminals and Actions"],
-  },
-  browser: {
-    path: "/docs/browser", title: pageTitle("Browser and Screenshots"),
-    description: "Preview your app inside Nap, control whether agents can use the browser, and send screenshots of other apps to a thread.",
-    keywords: ["Nap Browser and Screenshots"],
+    path: "/docs/terminals", title: pageTitle("Terminal and Scripts"),
+    description: "Use the terminal in Nap, save the commands you run often as scripts, and set up new spaces automatically with nap.json.",
+    keywords: ["Nap Terminal and Scripts"],
   },
   napJson: {
     path: "/docs/nap-json", title: pageTitle("nap.json Reference"),
@@ -74,7 +69,7 @@ export const pages = {
   },
   settings: {
     path: "/docs/settings", title: pageTitle("Settings Reference"),
-    description: "Every Nap settings page explained, with the defaults that matter and how project settings override global ones.",
+    description: "What each Nap setting does: default model, disk access, resuming threads, starting from origin, archived chats, and theme.",
     keywords: ["Nap Settings Reference"],
   },
   data: {
@@ -94,7 +89,7 @@ export const pages = {
   },
   shortcuts: {
     path: "/docs/shortcuts", title: pageTitle("Keyboard Shortcuts"),
-    description: "Every default keyboard shortcut in Nap, and how to change them with keybindings.json: key syntax, commands and conditions.",
+    description: "The keyboard shortcuts you use most in Nap, and how to change them with keybindings.json: key syntax, commands and conditions.",
     keywords: ["Nap shortcuts", "Nap keybindings"],
   },
   troubleshooting: {
