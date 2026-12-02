@@ -6,81 +6,53 @@ import { pages, docSchema, type Page } from "../lib/seo";
 import { macDownloadUrl } from "../lib/releases";
 import styles from "./docs.module.css";
 
-const groups = [
-  { title: "Docs", links: [["Overview", pages.docs], ["Getting started", pages.start], ["Your agents", pages.agents], ["Features", pages.features], ["Shortcuts", pages.shortcuts]] },
-  { title: "Help", links: [["Troubleshooting", pages.troubleshooting]] },
-  { title: "Nap", links: [["About", pages.about], ["Blog", pages.blog], ["Images & design", pages.design]] },
-] as const;
-
-const isCurrent = (target: Page, path: string) => path === target.path || (target === pages.blog && path.startsWith(`${pages.blog.path}/`));
-
-const flat = groups.flatMap((group) => group.links.map(([label, page]) => ({ label, path: page.path })));
+const links: readonly (readonly [string, Page])[] = [
+  ["Overview", pages.docs], ["Getting started", pages.start], ["Your agents", pages.agents],
+  ["Features", pages.features], ["Shortcuts", pages.shortcuts], ["Troubleshooting", pages.troubleshooting],
+];
 
 function NavLinks({ page }: { page: Page }) {
-  return groups.map((group) => (
-    <div key={group.title} className={styles.group}>
-      <p>{group.title}</p>
-      <ul>
-        {group.links.map(([label, target]) => (
-          <li key={target.path}>
-            <Link href={target.path} prefetch={false} aria-current={isCurrent(target, page.path) ? "page" : undefined}>{label}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ));
+  return (
+    <ul>
+      {links.map(([label, target]) => (
+        <li key={target.path}>
+          <Link href={target.path} prefetch={false} aria-current={target === page ? "page" : undefined}>{label}</Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 type Props = { page: Page; title: string; lead: string; meta?: ReactNode; children: ReactNode };
 
 export default function DocPage({ page, title, lead, meta, children }: Props) {
-  const index = flat.findIndex((item) => item.path === page.path);
-  const previous = index > 0 ? flat[index - 1] : undefined;
-  const next = index >= 0 ? flat[index + 1] : undefined;
-  const label = index >= 0 ? flat[index].label : "Blog";
+  const index = links.findIndex(([, target]) => target === page);
+  const next = index >= 0 ? links[index + 1] : undefined;
   return (
     <div className={styles.shell}>
       <StructuredData data={docSchema(page)} />
       <a className={styles.skip} href="#content">Skip to content</a>
-      <div className={styles.sky}>
-        <header className={styles.header}>
-          <Link href="/" className={styles.brand} prefetch={false}>
-            <img src={images["nap-ghost-mark.png"].src} width={30} height={30} alt="" />
-            <span>Nap</span>
-          </Link>
-          <nav className={styles.top} aria-label="Site">
-            <Link href={pages.blog.path} prefetch={false}>Blog</Link>
-            <Link href={pages.about.path} prefetch={false}>About</Link>
-            <a className={`${styles.download} ${styles.forMac}`} href={macDownloadUrl}>Download</a>
-            <Link className={`${styles.download} ${styles.forOthers}`} href="/waitlist" prefetch={false}>Waitlist</Link>
-          </nav>
-        </header>
-        <div className={styles.banner}>
-          {meta && <div className={styles.meta}>{meta}</div>}
-          <h1>{title}</h1>
-          <p>{lead}</p>
-        </div>
-      </div>
+      <header className={styles.header}>
+        <Link href="/" className={styles.brand} prefetch={false} aria-label="Nap Docs, back to the homepage">
+          <strong>Nap</strong> <span>Docs</span>
+        </Link>
+        <a className={`${styles.download} ${styles.forMac}`} href={macDownloadUrl}>Download</a>
+        <Link className={`${styles.download} ${styles.forOthers}`} href="/waitlist" prefetch={false}>Join the Waitlist</Link>
+      </header>
       <div className={styles.columns}>
         <nav className={styles.sidebar} aria-label="Docs"><NavLinks page={page} /></nav>
         <details className={styles.mobileNav}>
-          <summary>Menu: {label}</summary>
+          <summary>{index >= 0 ? links[index][0] : "Menu"}</summary>
           <nav aria-label="Docs menu"><NavLinks page={page} /></nav>
         </details>
         <main id="content" className={styles.content}>
+          {meta && <div className={styles.meta}>{meta}</div>}
+          <h1>{title}</h1>
+          <p className={styles.lead}>{lead}</p>
           {children}
-          {(previous || next) && (
-            <nav className={styles.pager} aria-label="Previous and next pages">
-              {previous ? <Link href={previous.path} prefetch={false}><small>Previous</small>{previous.label}</Link> : <span />}
-              {next && <Link href={next.path} prefetch={false}><small>Next</small>{next.label}</Link>}
-            </nav>
-          )}
+          {next && <Link className={styles.next} href={next[1].path} prefetch={false}>Next: {next[0]}</Link>}
         </main>
       </div>
-      <footer className={styles.footer}>
-        <span>Still stuck? Message <a href="https://x.com/napdotcx">@napdotcx</a> on X.</span>
-        <Link href="/" prefetch={false}>nap.cx</Link>
-      </footer>
     </div>
   );
 }

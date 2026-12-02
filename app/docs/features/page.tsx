@@ -1,4 +1,3 @@
-import Link from "next/link";
 import DocPage, { Shot } from "../doc-page";
 import { pages, pageMetadata } from "../../lib/seo";
 
@@ -17,7 +16,7 @@ export default function Features() {
       <p>Keep typing while an agent works. Follow-ups wait in a queue above the composer, where you can edit, remove or send them right away. Press <kbd>⌘ ⇧ ↵</kbd> to steer with a queued message. Not ready to send? <kbd>⌘ S</kbd> stashes a draft for later.</p>
       <Shot name="queue" caption="Follow-ups wait their turn above the composer." />
       <h2 id="worktrees">Worktrees</h2>
-      <p>Start a thread in its own Git worktree and it gets a separate folder and branch, so two agents don’t edit the same files. Worktrees don’t separate everything: ports, databases and credentials are still shared. Our <Link href={pages.parallel.path}>parallel agents guide</Link> covers the details.</p>
+      <p>Start a thread in its own Git worktree and it gets a separate folder and branch, so two agents don’t edit the same files. Worktrees don’t separate everything: ports, databases and credentials are still shared.</p>
       <h2 id="review">Review the changes</h2>
       <p>Press <kbd>⌘ D</kbd> to open the diff. Read it like any other code review: what changed, whether it stayed on task, and whether the tests still pass.</p>
       <h2 id="source-control">Commit and pull requests</h2>
