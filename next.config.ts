@@ -3,10 +3,17 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const retiredPaths = [
-  "/blogs", "/blogs/:path*",
   "/apply", "/signing-test",
-  "/about", "/bet", "/docs", "/download", "/enterprise",
+  "/bet", "/download", "/enterprise",
   "/wishlist", "/mobile-wishlist",
+];
+
+// The old about page and blog now live under /docs. First match wins.
+const movedPaths = [
+  ["/about", "/docs/about"],
+  ["/blogs", "/docs/blog"],
+  ["/blogs/:slug(why-we-made-nap|parallel-coding-agents|nap-agentic-development-environment)", "/docs/blog/:slug"],
+  ["/blogs/:path*", "/docs/blog"],
 ];
 
 const nextConfig: NextConfig = {
@@ -23,6 +30,7 @@ const nextConfig: NextConfig = {
     }));
     return [
       ...legacyHostRedirects,
+      ...movedPaths.map(([source, destination]) => ({ source, destination, permanent: true })),
       // Retired pages (some still ranked in search) permanently redirect home so their link equity carries over.
       ...retiredPaths.map((source) => ({ source, destination: "/", permanent: true })),
     ];

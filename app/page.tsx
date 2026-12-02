@@ -17,6 +17,7 @@ export default function Home() {
     <main className={`${styles.page} ${mono.variable}`}>
       <StructuredData data={homeSchema()} />
       <AsciiClouds className={styles.clouds} />
+      <nav className={styles.nav} aria-label="Main"><Link href={pages.docs.path} prefetch={false}>Docs</Link></nav>
       <section className={styles.hero} aria-labelledby="nap-title">
         <div className={styles.onboard}>
           <span>Onboard Your Agents</span>

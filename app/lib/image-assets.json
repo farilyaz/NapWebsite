@@ -33,5 +33,33 @@
     "height": 96,
     "bytes": 4685,
     "originalBytes": 4685
+  },
+  "nap-task-workspace-1448.webp": {
+    "src": "/nap-task-workspace-1448-c180acb5.webp",
+    "width": 1448,
+    "height": 941,
+    "bytes": 116914,
+    "originalBytes": 116914
+  },
+  "nap-blog-conversation.webp": {
+    "src": "/nap-blog-conversation-ba599522.webp",
+    "width": 1440,
+    "height": 1133,
+    "bytes": 141596,
+    "originalBytes": 141596
+  },
+  "nap-blog-parallel.webp": {
+    "src": "/nap-blog-parallel-8aafc724.webp",
+    "width": 1000,
+    "height": 1488,
+    "bytes": 80032,
+    "originalBytes": 80368
+  },
+  "nap-blog-queue.webp": {
+    "src": "/nap-blog-queue-303373d2.webp",
+    "width": 1440,
+    "height": 461,
+    "bytes": 35764,
+    "originalBytes": 35764
   }
 }
